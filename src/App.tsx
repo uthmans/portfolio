@@ -340,7 +340,7 @@ export default function App() {
               <h3>{transitProject.title}</h3>
               <p>{transitProject.description}</p>
               <div className="tags"><span>Arabic & English</span><span>Mobile web app</span></div>
-              <a className="text-button" href={transitProject.demoUrl}>Explore the current app <Arrow /></a>
+              {transitProject.demoUrl && <a className="text-button" href={transitProject.demoUrl}>Explore the current app <Arrow /></a>}
               <button className="text-button survey-details-button" aria-label={`Read case study: ${transitProject.title}`} onClick={() => setSelectedProject(transitProject)}>Read case study <Arrow /></button>
             </div>
           </article>
