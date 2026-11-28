@@ -384,6 +384,7 @@ p {
 }
 .walkthrough-transcript summary {
   cursor: pointer;
+  padding: 10px 0;
   font-size: var(--text-body);
 }
 .walkthrough-transcript p {
