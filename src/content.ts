@@ -79,9 +79,9 @@ export const transitProject: Project = {
   technology: ["React", "TypeScript", "Progressive web app", "Geolocation"],
   decisions: "This is an ongoing independent project, not a finished transport service. Driver tools require authorized access. A prepared WhatsApp message is not a confirmed reservation: the passenger must send it and wait for the driver's confirmation. Location sharing is opt-in. Real phone-to-phone GPS behaviour still needs driver trials; availability and location information should not be treated as guaranteed arrival times.",
   result: "The current build brings passenger route information and driver contact into one place. Work continues on real-device validation and refinements from user feedback.",
-  walkthrough: ["Open the current app and explore the route and driver directory.", "Switch between Arabic and English in Settings.", "Review the passenger contact options. Only contact a driver if you intend to arrange a real journey."],
+  walkthrough: ["The live app is offline while it is prepared for a public trial. This case study describes the current build."],
   verification: ["Implementation includes checks for driver access, passenger contact flows and responsive layouts.", "Real phone-to-phone GPS behaviour still requires a driver trial. This case study will evolve with the project."],
-  demoUrl: "https://uthmans.github.io/fordat-kufr-malik/",
+  // Demo link hidden until the app is published again: https://uthmans.github.io/fordat-kufr-malik/
 };
 
 export const surveyProject: Project = {
