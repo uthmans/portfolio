@@ -71,17 +71,17 @@ export const transitProject: Project = {
   title: "Kufr Malik Transit",
   category: "Community transport app",
   status: "In progress",
-  description: "An ongoing app for the Kufr Malik–Ramallah route, bringing driver availability, route information and passenger contact into one mobile interface.",
-  problem: "Help passengers find driver information and coordinate a journey, while giving drivers a way to share availability without relying on scattered updates.",
+  description: "An ongoing Android and iPhone app for the Kufr Malik–Ramallah route, bringing driver availability, live location and passenger contact into one place.",
+  problem: "Help passengers see which vans are on the route and how many seats are left, while giving drivers a simple way to share their position without relying on scattered updates.",
   audience: "Passengers and drivers travelling between Kufr Malik and Ramallah.",
-  features: ["Arabic and English interfaces", "Route view and driver directory", "Call and WhatsApp passenger contact flows", "Driver availability and opt-in GPS sharing", "Installable web app with an update notice"],
+  features: ["Arabic and English, with light and dark themes", "Route drawing with each van's position and a driver directory", "Seats left, departure times and call or WhatsApp contact", "Driver sign-in with authorized access, locked with the phone's own screen lock", "Opt-in location sharing that keeps working with the app in the background"],
   contribution: "I am developing and refining the app around local transport needs and phone feedback. AI coding assistance supports implementation and testing as I continue learning to maintain the application.",
-  technology: ["React", "TypeScript", "Progressive web app", "Geolocation"],
-  decisions: "This is an ongoing independent project, not a finished transport service. Driver tools require authorized access. A prepared WhatsApp message is not a confirmed reservation: the passenger must send it and wait for the driver's confirmation. Location sharing is opt-in. Real phone-to-phone GPS behaviour still needs driver trials; availability and location information should not be treated as guaranteed arrival times.",
-  result: "The current build brings passenger route information and driver contact into one place. Work continues on real-device validation and refinements from user feedback.",
-  walkthrough: ["The live app is offline while it is prepared for a public trial. This case study describes the current build."],
-  verification: ["Implementation includes checks for driver access, passenger contact flows and responsive layouts.", "Real phone-to-phone GPS behaviour still requires a driver trial. This case study will evolve with the project."],
-  // Demo link hidden until the app is published again: https://uthmans.github.io/fordat-kufr-malik/
+  technology: ["Flutter", "Dart", "Supabase", "Android & iOS"],
+  decisions: "The first version was a web app, but a phone browser stops sending GPS as soon as the driver leaves the page, so drivers showed as offline mid-trip. I rebuilt it as a phone app: location sharing runs as a visible background service on Android and with the location indicator on iPhone, and only while the driver has turned it on. Driver tools require authorized access. A prepared WhatsApp message is not a confirmed reservation: the passenger must send it and wait for the driver's confirmation. Availability and location should not be treated as guaranteed arrival times.",
+  result: "The phone app builds for Android and iPhone and brings route information, live driver positions and contact into one place. Work continues on a driver trial and refinements from user feedback.",
+  walkthrough: ["The app is not yet published while it is prepared for a driver trial. This case study describes the current build."],
+  verification: ["Automated checks cover the route maths, driver access, location publishing and passenger contact flows, and every change builds for Android and iPhone.", "Background location on real drivers' phones still needs a trial on the route. This case study will evolve with the project."],
+  // Demo link hidden until the app is published.
 };
 
 export const surveyProject: Project = {
