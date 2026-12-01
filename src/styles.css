@@ -228,64 +228,6 @@ p {
   max-width: 470px;
   justify-self: end;
 }
-.art-grid {
-  position: absolute;
-  inset: 15px 0 0;
-  background-image:
-    linear-gradient(#d8ddce 1px, transparent 1px),
-    linear-gradient(90deg, #d8ddce 1px, transparent 1px);
-  background-size: 31px 31px;
-  mask-image: radial-gradient(ellipse, #000 35%, transparent 74%);
-}
-.art-note {
-  background: #e7eacb;
-  transform: rotate(-7deg);
-  position: relative;
-  justify-self: center;
-  padding: 31px 34px 25px;
-  width: 275px;
-  max-width: 100%;
-  box-shadow: 0 12px 28px #28382f0c;
-  border: 1px solid #d1d5b9;
-}
-.art-note > span {
-  font-size: 8px;
-  letter-spacing: 1.5px;
-}
-.art-note p {
-  font-family: Georgia, serif;
-  font-size: 29px;
-  line-height: 1.45;
-  margin: 25px 0;
-  color: #3d4c37;
-}
-.art-note em {
-  color: #687743;
-}
-.art-note > div {
-  font-size: 7px;
-  letter-spacing: 1.4px;
-  border-top: 1px solid #bdc5a0;
-  padding-top: 16px;
-}
-.art-symbol {
-  font-size: 130px;
-  color: var(--green);
-  position: absolute;
-  right: 5px;
-  top: 0;
-  line-height: 1;
-  text-shadow: 2px 3px #f4f3ed;
-  transform: rotate(8deg);
-}
-.art-caption {
-  position: relative;
-  justify-self: end;
-  text-align: right;
-  line-height: 1.6;
-  font-size: 8px;
-  letter-spacing: 1.6px;
-}
 .hero-footer {
   display: flex;
   justify-content: space-between;
@@ -1302,13 +1244,6 @@ p {
   margin-top: 7px;
   font-family: sans-serif;
 }
-.about-art-caption {
-  font-size: 7px;
-  letter-spacing: 1.8px;
-  position: absolute;
-  bottom: 41px;
-  left: 42px;
-}
 .about-copy h2 {
   margin-top: 15px;
   font-size: 42px;
@@ -1714,17 +1649,6 @@ p {
   .hero-layout {
     gap: 24px;
   }
-  .art-note {
-    width: 245px;
-    padding: 25px;
-  }
-  .art-note p {
-    font-size: 26px;
-  }
-  .art-symbol {
-    font-size: 113px;
-    right: 0;
-  }
   .featured-visual {
     padding-left: 32px;
     padding-right: 32px;
@@ -1905,21 +1829,6 @@ p {
     width: 350px;
     max-width: 100%;
     justify-self: center;
-  }
-  .art-note {
-    width: 235px;
-    padding: 23px 27px 20px;
-  }
-  .art-note p {
-    font-size: clamp(20px, 6.5vw, 25px);
-    margin: 18px 0;
-  }
-  .art-symbol {
-    font-size: 103px;
-    right: 5px;
-  }
-  .art-caption {
-    font-size: 6px;
   }
   .hero-footer {
     font-size: var(--text-label);
@@ -2238,11 +2147,6 @@ p {
     font-size: 15px;
     right: 31px;
   }
-  .about-art-caption {
-    left: 30px;
-    bottom: 31px;
-    font-size: 6px;
-  }
   .about-copy h2 {
     font-size: 36px;
   }
@@ -2402,16 +2306,6 @@ p {
 }
 .hero-layout > div {
   min-width: 0;
-}
-.art-symbol {
-  width: 72px;
-  height: 72px;
-}
-@media (max-width: 760px) {
-  .art-symbol {
-    width: 64px;
-    height: 64px;
-  }
 }
 .featured-visual > .preview-trigger {
   inset: 0;
@@ -2732,11 +2626,11 @@ p {
   flex-direction: column;
   gap: 8px;
 }
-.transit-scene-heading .eyebrow { font-size: 10px; letter-spacing: 1.6px; }
-.transit-edition { font-size: 8px; letter-spacing: 1.3px; color: #566253; }
+.transit-scene-heading .eyebrow { font-size: 10px; letter-spacing: 0; }
+.transit-edition { font-size: 8px; letter-spacing: 0; color: #566253; }
 .transit-landscape { position: absolute; width: 100%; height: auto; top: 65px; left: 0; }
 .transit-stop { position: absolute; font: 22px Georgia, serif; }
-.transit-stop small { display: block; font: 7px 'DM Sans Variable', sans-serif; letter-spacing: 1px; margin-top: 6px; }
+.transit-stop small { display: block; font: 7px 'DM Sans Variable', sans-serif; letter-spacing: 0; margin-top: 6px; }
 .transit-stop-origin { top: 22%; left: 8%; }
 .transit-stop-destination { top: 33%; right: 6%; text-align: right; }
 .transit-app-peek {
@@ -2757,7 +2651,6 @@ p {
 .transit-app-icon { background: #dceaaf; color: #243c31; border-radius: 6px; padding: 6px; font-size: 17px; }
 .transit-app-peek p { font: 23px/1.2 Georgia, serif; margin: 18px 0; }
 .transit-app-action { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff40; padding-top: 10px; color: #dceaaf; font-size: 9px; }
-.transit-scene-footer { position: absolute; bottom: 5%; left: 7%; font-size: 7px; letter-spacing: 1.5px; }
 .transit-preview-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
 @media (min-width: 761px) and (max-width: 1000px) {
   .transit-feature-visual { padding: 24px; }
@@ -2780,7 +2673,6 @@ p {
   .transit-stop small { font-size: 6px; letter-spacing: .6px; }
   .transit-app-peek { position: relative; width: 100%; padding: 14px; bottom: auto; right: auto; }
   .transit-app-peek p { font-size: 21px; margin: 14px 0; }
-  .transit-scene-footer { font-size: 6px; letter-spacing: .8px; }
 }
 .hero-layout > div > .hero-experience {
   border-left: 2px solid #b8c79d;
@@ -2891,5 +2783,207 @@ p {
   .hero-footer,
   .about-art {
     display: none;
+  }
+}
+
+/* Unslop polish: sentence-case labels, one serif line, a real product in the hero. */
+.eyebrow {
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.hero-footer > span:last-child {
+  letter-spacing: 0;
+}
+.hero h1 > span {
+  font-style: normal;
+}
+h2 em,
+.contact-section h2 em {
+  font-style: normal;
+}
+
+/* The redesigned transit app, drawn in code: neutral phone, amber only where vans are live. */
+.hero-art {
+  padding: 0;
+  margin: 0;
+  max-width: 360px;
+  gap: 12px;
+}
+.hero-art figcaption {
+  font-size: var(--text-label);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.phone {
+  --amber: #e69b00;
+  --phone-ink: #171717;
+  --phone-soft: #525252;
+  --phone-muted: #737373;
+  --phone-line: rgb(23 23 23 / 0.08);
+  background: #fafafa;
+  color: var(--phone-ink);
+  border: 8px solid var(--green);
+  border-radius: 32px;
+  padding: 0 12px 16px;
+  box-shadow: 0 8px 24px rgb(36 60 49 / 0.12);
+  display: grid;
+  gap: 12px;
+}
+.phone-bar {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 4px 12px;
+  border-bottom: 1px solid var(--phone-line);
+}
+.phone-card {
+  background: #fff;
+  border: 1px solid var(--phone-line);
+  border-radius: 16px;
+  padding: 16px;
+  font-size: 13px;
+}
+.phone-card p {
+  margin: 12px 0 0;
+  font-weight: 500;
+  font-size: 14px;
+}
+.phone-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.phone-row strong {
+  font-weight: 600;
+  font-size: 14px;
+}
+.phone-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--phone-muted);
+}
+.phone-legend i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--phone-muted);
+  margin-left: 4px;
+}
+.phone-legend i.live,
+.road i.live {
+  background: var(--amber);
+}
+.phone-route {
+  position: relative;
+  padding-top: 104px;
+}
+.van {
+  position: absolute;
+  top: var(--drop, 0px);
+  transform: translateX(-50%);
+  height: 24px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: #f4f4f5;
+  color: var(--phone-soft);
+}
+.van.live {
+  background: var(--amber);
+  color: var(--phone-ink);
+}
+.van::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  width: 1px;
+  height: calc(80px - var(--drop, 0px));
+  background: currentColor;
+  opacity: 0.5;
+}
+.road {
+  position: relative;
+  height: 4px;
+  margin: 0 6px;
+  border-radius: 2px;
+  background: rgb(23 23 23 / 0.14);
+}
+.road b,
+.road i {
+  position: absolute;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.road b {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border: 2px solid rgb(23 23 23 / 0.4);
+}
+.road b:first-child,
+.road b:nth-child(6) {
+  background: var(--phone-ink);
+}
+.road i {
+  width: 12px;
+  height: 12px;
+  background: var(--phone-muted);
+  border: 2px solid #fff;
+}
+.phone-ends {
+  margin-top: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--phone-soft);
+}
+.road-small {
+  height: 2px;
+  margin-top: 12px;
+}
+.road-small b {
+  width: 6px;
+  height: 6px;
+  border-width: 1.5px;
+  background: #fff;
+}
+.road-small b:first-child,
+.road-small b:nth-child(6) {
+  background: #fff;
+}
+.phone-leaving {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8a5a00;
+}
+.phone-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.phone-actions span {
+  flex: 1;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  border: 1px solid rgb(23 23 23 / 0.16);
+  font-weight: 500;
+}
+.phone-actions .call {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+@media (max-width: 760px) {
+  .hero-art {
+    justify-self: stretch;
+    max-width: 360px;
   }
 }

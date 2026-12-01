@@ -4,7 +4,7 @@ export default function Walkthrough() {
   return (
     <aside className="walkthrough" aria-labelledby="walkthrough-heading">
       <div className="walkthrough-copy">
-        <span className="eyebrow">A 41-SECOND INTRODUCTION</span>
+        <span className="eyebrow">A 41-second introduction</span>
         <h3 id="walkthrough-heading">
           See the work
           <br />

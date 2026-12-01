@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Chart from "./survey/Chart";
-import PortfolioBanner from "./components/PortfolioBanner";
 import ContactForm from "./components/ContactForm";
 import Walkthrough from "./components/Walkthrough";
 import RoomScene from "./business/RoomScene";
@@ -83,7 +82,7 @@ function ProjectDetails({
         <>
           <div className="dialog-top">
             <span className="eyebrow">
-              CASE STUDY / {project.category}
+              Case study · {project.category}
             </span>
             <button
               className="close-button"
@@ -192,7 +191,6 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <PortfolioBanner title="Programme operations & digital systems" home />
       <header className="site-header">
         <a href="#" className="wordmark" aria-label="us. — Uthman Salama, home">
           us<span>.</span>
@@ -234,7 +232,7 @@ export default function App() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-heading">
           <div className="hero-meta">
-            <span className="eyebrow">PROGRAMME OPERATIONS & DIGITAL SYSTEMS</span>
+            <span className="eyebrow">Programme operations & digital systems</span>
             <span className="availability">
               <i />
               {profile.availability}
@@ -258,33 +256,47 @@ export default function App() {
                 </span>
               </a>
             </div>
-            <div className="hero-art" aria-hidden="true">
-              <div className="art-grid" />
-              <div className="art-note">
-                <span>THE APPROACH</span>
-                <p>
-                  A little structure.
-                  <br />A little curiosity.
-                  <br />
-                  <em>Something useful.</em>
-                </p>
-                <div>IDEA → BUILD → IMPROVE</div>
+            <figure className="hero-art">
+              <div className="phone" aria-hidden="true">
+                <div className="phone-bar">Kufr Malik Transit</div>
+                <div className="phone-card">
+                  <div className="phone-row">
+                    <strong>Driver route</strong>
+                    <span className="phone-legend"><i className="live" />Live <i />Last seen</span>
+                  </div>
+                  <div className="phone-route">
+                    <span className="van live" style={{ left: "24%" }}>4 seats</span>
+                    <span className="van live" style={{ left: "62%", "--drop": "30px" } as CSSProperties}>Full</span>
+                    <span className="van" style={{ left: "88%", "--drop": "60px" } as CSSProperties}>Last seen</span>
+                    <div className="road">
+                      {[0, 22.6, 37, 52.6, 75.6, 100].map((p) => <b key={p} style={{ left: `${p}%` }} />)}
+                      <i className="live" style={{ left: "24%" }} />
+                      <i className="live" style={{ left: "62%" }} />
+                      <i style={{ left: "88%" }} />
+                    </div>
+                    <div className="phone-row phone-ends"><span>Kufr Malik</span><span>Ramallah</span></div>
+                  </div>
+                </div>
+                <div className="phone-card">
+                  <div className="phone-row">
+                    <strong>Silwad · To Ramallah</strong>
+                    <span className="phone-leaving">In 4 min</span>
+                  </div>
+                  <div className="road road-small">
+                    {[0, 22.6, 37, 52.6, 75.6, 100].map((p) => <b key={p} style={{ left: `${p}%` }} />)}
+                    <i className="live" style={{ left: "24%" }} />
+                  </div>
+                  <p>4 seats available</p>
+                  <div className="phone-actions"><span className="call">Call</span><span>WhatsApp</span></div>
+                </div>
               </div>
-              <svg className="art-symbol" viewBox="0 0 100 100" fill="none">
-                <path
-                  d="M50 8v84M8 50h84M20 20l60 60M20 80l60-60"
-                  stroke="currentColor"
-                  strokeWidth="10"
-                  strokeLinecap="round"
-                />
-              </svg>
-              <span className="art-caption">MADE WITH INTENTION, ALWAYS.</span>
-            </div>
+              <figcaption>Kufr Malik Transit, the phone app I’m building for Android and iPhone. Sample data.</figcaption>
+            </figure>
           </div>
           <div className="hero-footer">
-            <span>People first. Systems second.</span>
+            <span>Based in Ramallah, Palestine</span>
             <span>
-              SCROLL TO EXPLORE{" "}
+              Scroll to explore{" "}
               <span className="arrow-down">
                 <Arrow />
               </span>
@@ -299,24 +311,24 @@ export default function App() {
         >
           <div className="section-heading">
             <div>
-              <span className="eyebrow">01 / SELECTED WORK</span>
+              <span className="eyebrow">Selected work</span>
               <h2 id="work-heading">
                 A place for things
                 <br />
-                that <em>work.</em>
+                that work.
               </h2>
             </div>
             <p>
-              Working websites, data tools, and AI workflows.
+              Working websites, data tools, and AI workflows.{" "}
               <br />
               Try a demo or read the decisions behind the build.
             </p>
           </div>
           <article id="project-transit" className="featured-project transit-feature">
             <div className="transit-feature-visual">
-              <span className="eyebrow">CURRENTLY BUILDING / COMMUNITY TRANSPORT</span>
+              <span className="eyebrow">Currently building · Community transport</span>
               <div className="transit-route" aria-hidden="true">
-                <div className="transit-scene-heading"><span className="eyebrow">FROM VILLAGE TO CITY</span><span className="transit-edition">THE DAILY ROUTE</span></div>
+                <div className="transit-scene-heading"><span className="eyebrow">Village to city</span><span className="transit-edition">The daily route</span></div>
                 <svg className="transit-landscape" viewBox="0 0 500 330" fill="none">
                   <circle cx="389" cy="64" r="36" fill="#d9deab" />
                   <path d="M0 160Q90 64 208 145T500 116V330H0Z" fill="#d7dfc6" />
@@ -328,18 +340,17 @@ export default function App() {
                   <g fill="#243c31" stroke="#f4f3ed" strokeWidth="4"><circle cx="74" cy="145" r="7"/><circle cx="435" cy="191" r="7"/></g>
                   <g transform="translate(218 163) rotate(-10)"><rect width="49" height="27" rx="7" fill="#243c31"/><path d="M8 5H34L41 15H8Z" fill="#dceaaf"/><circle cx="12" cy="28" r="5" fill="#243c31"/><circle cx="38" cy="28" r="5" fill="#243c31"/></g>
                 </svg>
-                <span className="transit-stop transit-stop-origin">Kufr Malik<small>THE JOURNEY BEGINS</small></span>
-                <span className="transit-stop transit-stop-destination">Ramallah<small>CONNECTED BY COMMUNITY</small></span>
-                <div className="transit-app-peek"><div><span className="transit-app-icon">↗</span><span>Kufr Malik Transit<small>كفر مالك · رام الله</small></span></div><p>A simpler way<br/>to find your ride.</p><span className="transit-app-action">Route & driver directory</span></div>
-                <span className="transit-scene-footer">LOCAL ROUTES. EVERYDAY CONNECTIONS.</span>
+                <span className="transit-stop transit-stop-origin">Kufr Malik<small>Start of the route</small></span>
+                <span className="transit-stop transit-stop-destination">Ramallah<small>Al-Mawqif station</small></span>
+                <div className="transit-app-peek"><div><span className="transit-app-icon">↗</span><span>Kufr Malik Transit<small>كفر مالك · رام الله</small></span></div><p>Live seats and<br/>driver locations.</p><span className="transit-app-action">Route & driver directory</span></div>
               </div>
-              <span className="transit-preview-note">Concept illustration · Arabic & English · Built for mobile</span>
+              <span className="transit-preview-note">Concept illustration · Arabic & English · Android & iPhone</span>
             </div>
             <div className="featured-copy">
               <div className="project-meta"><span>{transitProject.category}</span><span className="status"><i />In progress</span></div>
               <h3>{transitProject.title}</h3>
               <p>{transitProject.description}</p>
-              <div className="tags"><span>Arabic & English</span><span>Mobile web app</span></div>
+              <div className="tags"><span>Arabic & English</span><span>Android & iPhone app</span></div>
               {transitProject.demoUrl && <a className="text-button" href={transitProject.demoUrl}>Explore the current app <Arrow /></a>}
               <button className="text-button survey-details-button" aria-label={`Read case study: ${transitProject.title}`} onClick={() => setSelectedProject(transitProject)}>Read case study <Arrow /></button>
             </div>
@@ -349,7 +360,7 @@ export default function App() {
             className="featured-project survey-feature"
           >
             <div className="survey-feature-visual">
-              <span className="eyebrow">WORKING DEMO / FICTIONAL SAMPLE</span>
+              <span className="eyebrow">Working demo · Fictional sample</span>
               <div className="survey-feature-screen" aria-hidden="true">
                 <div className="survey-preview-heading">
                   <strong>Survey Insights Studio</strong>
@@ -394,7 +405,7 @@ export default function App() {
             className="featured-project business-feature"
           >
             <div className="business-feature-visual">
-              <span className="eyebrow">WORKING DEMO / FICTIONAL BUSINESS</span>
+              <span className="eyebrow">Working demo · Fictional business</span>
               <div className="business-feature-scene" aria-hidden="true">
                 <div>
                   <strong>FORM & FIELD</strong>
@@ -463,12 +474,9 @@ export default function App() {
               Practical by choice.
               <Arrow />
             </div>
-            <span className="about-art-caption">
-              A PERSON BEHIND THE PROJECTS.
-            </span>
           </div>
           <div className="about-copy">
-            <span className="eyebrow">02 / A LITTLE ABOUT ME</span>
+            <span className="eyebrow">About</span>
             <h2 id="about-heading">Hi, I’m Uthman.</h2>
             <p className="about-lead">
               Programme coordination, practical systems and clear follow-through.
@@ -479,7 +487,7 @@ export default function App() {
               digital systems, donor reporting and resource development.
             </p>
             <div className="experience-summary">
-              <span className="eyebrow">TECH2PEACE / 2021–2026</span>
+              <span className="eyebrow">Tech2Peace · 2021–2026</span>
               <h3>Tech &amp; Community Coordinator, Resource Development</h3>
               <p>
                 Coordinated 20+ residential seminars and approximately 40 alumni
@@ -529,11 +537,11 @@ export default function App() {
         >
           <div className="contact-overview">
             <div>
-              <span className="eyebrow">03 / LET’S CONNECT</span>
+              <span className="eyebrow">Contact</span>
               <h2 id="contact-heading">
                 Good work starts
                 <br />
-                with a <em>conversation.</em>
+                with a conversation.
               </h2>
               <p>
                 Based in Ramallah, Palestine, and available immediately for remote
