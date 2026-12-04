@@ -2987,3 +2987,13 @@ h2 em,
     max-width: 360px;
   }
 }
+
+/* Unslop pass 2: no tracking on sentence-case labels. */
+.visual-label,
+.preview-eyebrow,
+.preview-bottom,
+.project-meta,
+.project-meta > span:first-child,
+.concept-label {
+  letter-spacing: 0;
+}
