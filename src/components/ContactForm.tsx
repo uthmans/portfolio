@@ -66,7 +66,7 @@ export default function ContactForm() {
       }}
     >
       <h3 id="enquiry-heading" tabIndex={-1}>
-        Send me a message.
+        Send me a message
       </h3>
       <p className="enquiry-intro">
         Recruiting for a role, or want to talk about my experience? Required

@@ -8,7 +8,7 @@ export default function Walkthrough() {
         <h3 id="walkthrough-heading">
           See the work
           <br />
-          <em>in action.</em>
+          in action
         </h3>
         <p>
           Meet the person behind the projects and see how the tools turn
@@ -44,8 +44,8 @@ export default function Walkthrough() {
           </a>
         </video>
         <figcaption id="walkthrough-note">
-          Independent demos with fictional examples. AI responses in this video
-          are illustrative; explore the featured tools above.
+          Independent demos with fictional data. Try the tools above to see
+          real responses.
         </figcaption>
       </figure>
       <details className="walkthrough-transcript">

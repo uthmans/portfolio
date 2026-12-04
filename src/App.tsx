@@ -360,7 +360,7 @@ export default function App() {
             className="featured-project survey-feature"
           >
             <div className="survey-feature-visual">
-              <span className="eyebrow">Working demo · Fictional sample</span>
+              <span className="eyebrow">Fictional sample data</span>
               <div className="survey-feature-screen" aria-hidden="true">
                 <div className="survey-preview-heading">
                   <strong>Survey Insights Studio</strong>
@@ -385,7 +385,7 @@ export default function App() {
               <h3>{surveyProject.title}</h3>
               <p>{surveyProject.description}</p>
               <div className="tags">
-                <span>CSV → charts → AI themes</span>
+                <span>CSV to charts and themes</span>
                 <span>Source-linked findings</span>
               </div>
               <a className="text-button" href="survey/">
@@ -405,7 +405,7 @@ export default function App() {
             className="featured-project business-feature"
           >
             <div className="business-feature-visual">
-              <span className="eyebrow">Working demo · Fictional business</span>
+              <span className="eyebrow">Fictional business</span>
               <div className="business-feature-scene" aria-hidden="true">
                 <div>
                   <strong>FORM & FIELD</strong>
@@ -469,15 +469,13 @@ export default function App() {
               us<span>.</span>
             </div>
             <div className="about-sticker">
-              Curious by nature.
-              <br />
-              Practical by choice.
-              <Arrow />
+              Ramallah, Palestine
+              <span>Spanish · English · Arabic</span>
             </div>
           </div>
           <div className="about-copy">
             <span className="eyebrow">About</span>
-            <h2 id="about-heading">Hi, I’m Uthman.</h2>
+            <h2 id="about-heading">Hi, I’m Uthman</h2>
             <p className="about-lead">
               Programme coordination, practical systems and clear follow-through.
             </p>
@@ -541,7 +539,7 @@ export default function App() {
               <h2 id="contact-heading">
                 Good work starts
                 <br />
-                with a conversation.
+                with a conversation
               </h2>
               <p>
                 Based in Ramallah, Palestine, and available immediately for remote
@@ -613,7 +611,7 @@ export default function App() {
         <span>
           © {new Date().getFullYear()} {profile.name}
         </span>
-        <span>Made with curiosity & AI assistance.</span>
+        <span>Built with AI assistance</span>
         <a href="#">Back to top ↑</a>
       </footer>
       <ProjectDetails
