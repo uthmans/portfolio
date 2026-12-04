@@ -2626,11 +2626,11 @@ p {
   flex-direction: column;
   gap: 8px;
 }
-.transit-scene-heading .eyebrow { font-size: 10px; letter-spacing: 0; }
-.transit-edition { font-size: 8px; letter-spacing: 0; color: #566253; }
+.transit-scene-heading .eyebrow { font-size: 12px; letter-spacing: 0; }
+.transit-edition { font-size: 11px; letter-spacing: 0; color: #566253; }
 .transit-landscape { position: absolute; width: 100%; height: auto; top: 65px; left: 0; }
-.transit-stop { position: absolute; font: 22px Georgia, serif; }
-.transit-stop small { display: block; font: 7px 'DM Sans Variable', sans-serif; letter-spacing: 0; margin-top: 6px; }
+.transit-stop { position: absolute; font: 22px Georgia, serif; background: #f4f3ed; padding: 4px; border-radius: 4px; }
+.transit-stop small { display: block; font: 11px 'DM Sans Variable', sans-serif; letter-spacing: 0; margin-top: 4px; }
 .transit-stop-origin { top: 22%; left: 8%; }
 .transit-stop-destination { top: 33%; right: 6%; text-align: right; }
 .transit-app-peek {
@@ -2646,11 +2646,11 @@ p {
   box-shadow: 0 12px 20px #243c312b;
   transform: rotate(-4deg);
 }
-.transit-app-peek > div { display: flex; align-items: center; gap: 8px; font-size: 9px; }
-.transit-app-peek small { display: block; margin-top: 4px; color: #dceaaf; font-size: 9px; }
+.transit-app-peek > div { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.transit-app-peek small { display: block; margin-top: 4px; color: #dceaaf; font-size: 11px; }
 .transit-app-icon { background: #dceaaf; color: #243c31; border-radius: 6px; padding: 6px; font-size: 17px; }
 .transit-app-peek p { font: 23px/1.2 Georgia, serif; margin: 18px 0; }
-.transit-app-action { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff40; padding-top: 10px; color: #dceaaf; font-size: 9px; }
+.transit-app-action { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #ffffff40; padding-top: 10px; color: #dceaaf; font-size: 12px; }
 .transit-preview-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
 @media (min-width: 761px) and (max-width: 1000px) {
   .transit-feature-visual { padding: 24px; }
@@ -2666,11 +2666,9 @@ p {
 @media (max-width: 420px) {
   .transit-route { aspect-ratio: auto; padding: 250px 18px 50px; }
   .transit-scene-heading { left: 16px; top: 20px; right: 16px; }
-  .transit-scene-heading .eyebrow { font-size: 8px; }
   .transit-stop { font-size: 18px; }
   .transit-stop-origin { top: 80px; }
-  .transit-stop-destination { top: 172px; background: #f4f3ed; padding: 5px; border-radius: 3px; }
-  .transit-stop small { font-size: 6px; letter-spacing: .6px; }
+  .transit-stop-destination { top: 172px; }
   .transit-app-peek { position: relative; width: 100%; padding: 14px; bottom: auto; right: auto; }
   .transit-app-peek p { font-size: 21px; margin: 14px 0; }
 }
