@@ -22,27 +22,35 @@ export default function Walkthrough() {
         </a>
       </div>
       <figure>
-        <video
-          controls
-          playsInline
-          preload="none"
-          width="1920"
-          height="1080"
-          poster={`${media}-poster.jpg`}
-          aria-label="Portfolio introduction and project walkthrough"
-          aria-describedby="walkthrough-note"
-        >
-          <source src={`${media}.mp4`} type="video/mp4" />
-          <track
-            kind="captions"
-            src={`${media}.en.vtt`}
-            srcLang="en"
-            label="English"
-          />
-          <a href={`${media}.mp4`} download>
-            Download the walkthrough video
-          </a>
-        </video>
+        {/* Phones get a portrait cut of the same video; CSS shows one, and neither loads until played. */}
+        {[
+          { name: media, className: "walkthrough-wide", width: 1920, height: 1080 },
+          { name: `${media}-portrait`, className: "walkthrough-tall", width: 1080, height: 1920 },
+        ].map((v) => (
+          <video
+            key={v.className}
+            className={v.className}
+            controls
+            playsInline
+            preload="none"
+            width={v.width}
+            height={v.height}
+            poster={`${v.name}-poster.jpg`}
+            aria-label="Portfolio introduction and project walkthrough"
+            aria-describedby="walkthrough-note"
+          >
+            <source src={`${v.name}.mp4`} type="video/mp4" />
+            <track
+              kind="captions"
+              src={`${media}.en.vtt`}
+              srcLang="en"
+              label="English"
+            />
+            <a href={`${v.name}.mp4`} download>
+              Download the walkthrough video
+            </a>
+          </video>
+        ))}
         <figcaption id="walkthrough-note">
           Independent demos with fictional data. Try the tools above to see
           real responses.

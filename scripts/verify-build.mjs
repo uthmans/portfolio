@@ -36,6 +36,8 @@ assert.equal(hubProject.demoUrl, "hub/");
 for (const file of [
   "portfolio-walkthrough.mp4",
   "portfolio-walkthrough-poster.jpg",
+  "portfolio-walkthrough-portrait.mp4",
+  "portfolio-walkthrough-portrait-poster.jpg",
   "portfolio-walkthrough.en.vtt",
 ]) {
   await access(`dist/media/${file}`);
