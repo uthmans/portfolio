@@ -305,6 +305,16 @@ p {
   border-radius: 5px;
   background: var(--green);
 }
+.walkthrough video.walkthrough-tall {
+  display: none;
+  aspect-ratio: 9 / 16;
+  max-width: 320px;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .walkthrough video.walkthrough-wide { display: none; }
+  .walkthrough video.walkthrough-tall { display: block; }
+}
 .walkthrough figcaption {
   color: var(--muted);
   font-size: var(--text-small);

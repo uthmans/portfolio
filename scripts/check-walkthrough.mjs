@@ -14,13 +14,15 @@ try {
   const requests = [],
     errors = [];
   page.on("request", (r) => {
-    if (r.url().endsWith("portfolio-walkthrough.mp4")) requests.push(r.url());
+    if (/portfolio-walkthrough(-portrait)?\.mp4$/.test(r.url())) requests.push(r.url());
   });
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base);
   await page.evaluate(() => document.fonts.ready);
-  const video = page.locator(".walkthrough video");
-  assert.equal(await video.count(), 1);
+  assert.equal(await page.locator(".walkthrough video").count(), 2);
+  const video = page.locator(".walkthrough video.walkthrough-wide");
+  assert.ok(await video.isVisible());
+  assert.ok(!(await page.locator(".walkthrough video.walkthrough-tall").isVisible()));
   assert.equal(await video.evaluate((v) => v.autoplay), false);
   assert.equal(await video.evaluate((v) => v.paused), true);
   assert.equal(await video.getAttribute("preload"), "none");
@@ -97,10 +99,13 @@ try {
       ),
       `No overflow at ${width}px`,
     );
-    const bounds = await video.boundingBox();
+    const phone = width <= 760;
+    const shown = page.locator(`.walkthrough video.walkthrough-${phone ? "tall" : "wide"}`);
+    assert.ok(!(await page.locator(`.walkthrough video.walkthrough-${phone ? "wide" : "tall"}`).isVisible()));
+    const bounds = await shown.boundingBox();
     assert.ok(
-      Math.abs(bounds.width / bounds.height - 16 / 9) < 0.01,
-      "Player keeps its aspect ratio",
+      Math.abs(bounds.width / bounds.height - (phone ? 9 / 16 : 16 / 9)) < 0.01,
+      `Player keeps its aspect ratio at ${width}px`,
     );
     if (width === 375)
       await page
