@@ -38,6 +38,8 @@ for (const file of [
   "portfolio-walkthrough-poster.jpg",
   "portfolio-walkthrough-portrait.mp4",
   "portfolio-walkthrough-portrait-poster.jpg",
+  "kufr-malik-transit.mp4",
+  "kufr-malik-transit-poster.jpg",
   "portfolio-walkthrough.en.vtt",
 ]) {
   await access(`dist/media/${file}`);
