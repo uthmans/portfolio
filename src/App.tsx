@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Chart from "./survey/Chart";
 import ContactForm from "./components/ContactForm";
 import Walkthrough from "./components/Walkthrough";
+import TransitVideo from "./components/TransitVideo";
 import RoomScene from "./business/RoomScene";
 import { sample, summarize } from "./survey/data";
 import {
@@ -327,24 +328,8 @@ export default function App() {
           <article id="project-transit" className="featured-project transit-feature">
             <div className="transit-feature-visual">
               <span className="eyebrow">Currently building · Community transport</span>
-              <div className="transit-route" aria-hidden="true">
-                <div className="transit-scene-heading"><span className="eyebrow">Village to city</span><span className="transit-edition">The daily route</span></div>
-                <svg className="transit-landscape" viewBox="0 0 500 330" fill="none">
-                  <circle cx="389" cy="64" r="36" fill="#d9deab" />
-                  <path d="M0 160Q90 64 208 145T500 116V330H0Z" fill="#d7dfc6" />
-                  <path d="M0 212Q120 115 258 195T500 158V330H0Z" fill="#becbad" />
-                  <path d="M0 277Q151 172 305 248T500 223V330H0Z" fill="#a2b392" />
-                  <path d="M74 145C64 223 278 115 301 200S399 246 435 191" stroke="#f4f3ed" strokeWidth="20" strokeLinecap="round" />
-                  <path d="M74 145C64 223 278 115 301 200S399 246 435 191" stroke="#657851" strokeWidth="2" strokeDasharray="5 8" />
-                  <g fill="#f4f3ed" stroke="#637653" strokeWidth="2"><path d="M49 111V92L64 81L79 92V111Z" /><path d="M80 111V98H101V111Z" /><path d="M405 164V132H422V164M425 164V118H443V164M447 164V140H462V164" /></g>
-                  <g fill="#243c31" stroke="#f4f3ed" strokeWidth="4"><circle cx="74" cy="145" r="7"/><circle cx="435" cy="191" r="7"/></g>
-                  <g transform="translate(218 163) rotate(-10)"><rect width="49" height="27" rx="7" fill="#243c31"/><path d="M8 5H34L41 15H8Z" fill="#dceaaf"/><circle cx="12" cy="28" r="5" fill="#243c31"/><circle cx="38" cy="28" r="5" fill="#243c31"/></g>
-                </svg>
-                <span className="transit-stop transit-stop-origin">Kufr Malik<small>Start of the route</small></span>
-                <span className="transit-stop transit-stop-destination">Ramallah<small>Al-Mawqif station</small></span>
-                <div className="transit-app-peek"><div><span className="transit-app-icon">↗</span><span>Kufr Malik Transit<small>كفر مالك · رام الله</small></span></div><p>Live seats and<br/>driver locations.</p><span className="transit-app-action">Route & driver directory</span></div>
-              </div>
-              <span className="transit-preview-note">Concept illustration · Arabic & English · Android & iPhone</span>
+              <TransitVideo />
+              <span className="transit-preview-note">Real app screens with fictional drivers · Arabic & English · Android & iPhone</span>
             </div>
             <div className="featured-copy">
               <div className="project-meta"><span>{transitProject.category}</span><span className="status"><i />In progress</span></div>
