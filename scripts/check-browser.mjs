@@ -36,7 +36,16 @@ assert.equal(cv.status(), 200, "CV download resolves successfully");
 assert.equal((await cv.body()).subarray(0, 5).toString(), "%PDF-", "CV is a PDF, not a fallback HTML page");
 await page.evaluate(() => document.fonts.ready);
 assert.equal(await page.locator("h1").count(), 1);
-assert.equal(await page.locator(".featured-project").count(), 3);
+assert.equal(await page.locator(".featured-project").count(), 1);
+// Operations case studies first, then the demo tools.
+assert.deepEqual(
+  await page.locator("#work article").evaluateAll((items) => items.map((item) => item.id)),
+  ["project-airtable", "project-recruitment", "project-make", "project-survey", "project-hub"],
+);
+const forbidden = /\b(developer|engineer|israel|cyprus)\b/i;
+assert.doesNotMatch(await page.locator("body").innerText(), forbidden);
+assert.equal(await page.locator('a[href*="business/"]').count(), 0);
+assert.equal(await page.locator("#project-make img.more-work-preview").count(), 1);
 assert.equal(await page.locator("#roadmap").count(), 0);
 // Freelance services are off the home page while the portfolio targets roles.
 assert.equal(await page.locator("#services").count(), 0);
@@ -44,12 +53,36 @@ assert.equal(
   await page.getByRole("link", { name: "Try the Project Hub" }).count(),
   1,
 );
-assert.equal(
-  await page.getByRole("link", { name: "Try Form & Field" }).count(),
-  1,
-);
+for (const [title, headings] of [
+  ["One Airtable system for a whole organisation", ["The problem", "What I built", "How it worked", "Result", "Tools"]],
+  ["From a colour-coded spreadsheet to a recruitment pipeline", ["The problem", "What I built", "Result"]],
+  ["Duplicate-proof applications: Fillout, Airtable and Make", ["The idea", "How it works", "What I tested", "What I learned", "Tools", "Limits, stated honestly"]],
+]) {
+  await page.getByRole("button", { name: `Read case study: ${title}`, exact: true }).click();
+  const study = page.getByRole("dialog");
+  for (const heading of headings)
+    assert.equal(await study.getByRole("heading", { name: heading, exact: true }).count(), 1, `${title}: ${heading}`);
+  assert.doesNotMatch(await study.innerText(), forbidden, `${title}: wording`);
+  for (const image of await study.locator("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    assert.ok(await image.evaluate(async (img) => { await img.decode(); return img.naturalWidth > 0 && img.alt.length > 20; }), `${title}: screenshot loads with alt text`);
+  }
+  assert.equal(await study.locator("img").count(), title.startsWith("Duplicate-proof") ? 5 : 0, `${title}: screenshot count`);
+  for (const link of await study.locator(".case-study-gallery a").all())
+    assert.equal((await page.request.get(new URL(await link.getAttribute("href"), base).href)).status(), 200, `${title}: full-size link`);
+  await page.setViewportSize({ width: 375, height: 812 });
+  assert.equal(await study.evaluate((element) => element.scrollWidth <= element.clientWidth), true, `${title}: mobile overflow`);
+  await page.addScriptTag({ content: await readFile(new URL("../node_modules/axe-core/axe.min.js", import.meta.url), "utf8") });
+  assert.deepEqual(
+    await page.evaluate(async () => (await window.axe.run(document.querySelector("dialog"))).violations.map((v) => v.id)),
+    [],
+    `${title}: case study accessibility`,
+  );
+  await page.keyboard.press("Escape");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+}
 const opener = page.getByRole("button", {
-  name: "Read case study: A portfolio with a purpose",
+  name: "Read case study: Duplicate-proof applications: Fillout, Airtable and Make",
   exact: true,
 });
 await opener.click();
@@ -95,7 +128,6 @@ assert.equal(
 await page.keyboard.press("Escape");
 for (const [title, route] of [
   ["Survey Insights Studio", "survey/"],
-  ["A small business, online", "business/"],
   ["Project Hub", "hub/"],
 ]) {
   await page
@@ -134,6 +166,7 @@ for (const [title, route] of [
     route,
   );
   assert.equal(await study.locator("ol li").count(), 4);
+  assert.doesNotMatch(await study.innerText(), forbidden, `${title}: wording`);
   await page.setViewportSize({ width: 375, height: 812 });
   assert.equal(
     await study.evaluate(
@@ -160,12 +193,11 @@ for (const [title, route] of [
   await page.setViewportSize({ width: 1440, height: 1000 });
 }
 assert.equal(await page.locator('a[href=""], a[href="mailto:"]').count(), 0);
-assert.equal(
-  await page
-    .getByRole("link", { name: "Send a message" })
-    .getAttribute("href"),
-  "#enquiry-heading",
+assert.match(
+  await page.getByRole("link", { name: "Email me", exact: true }).getAttribute("href"),
+  /^mailto:.+@/,
 );
+assert.equal(await page.locator("form, video").count(), 0);
 assert.equal(await page.getByText("Contact details coming soon").count(), 0);
 await page.addScriptTag({
   content: await readFile(
@@ -262,6 +294,6 @@ assert.deepEqual(resourceErrors, []);
 assert.deepEqual(violations, []);
 assert.deepEqual(mobileViolations, []);
 console.log(
-  "PASS: project dialogs, featured demo links, focus restoration, mobile menu, five viewport widths, reduced motion, no page errors, and axe accessibility checks.",
+  "PASS: five projects in order, case-study dialogs, demo links, focus restoration, mobile menu, five viewport widths, reduced motion, no page errors, and axe accessibility checks.",
 );
 await browser.close();

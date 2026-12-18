@@ -34,6 +34,8 @@ try {
     .getByRole("link", { name: "Try the Project Hub", exact: true })
     .click();
   assert.equal(page.url(), url);
+  // Wait for the sample projects to render; counting straight after the click raced the first paint.
+  await page.locator(".hub-project").nth(2).waitFor();
   assert.equal(await page.locator(".hub-project").count(), 3);
   assert.match(await page.locator(".hub-summary").innerText(), /\$2,650.00/);
   assert.match(await page.locator(".hub-summary").innerText(), /\$1,150.00/);

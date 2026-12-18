@@ -43,7 +43,7 @@ With the development server running, use a Playwright browser:
 npx playwright install chromium
 npm run test:browser
 npm run test:survey
-npm run test:business
+npm run test:hub
 ```
 
 In this cloud environment, Chromium is already installed:
@@ -51,7 +51,7 @@ In this cloud environment, Chromium is already installed:
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium npm run test:browser
 CHROMIUM_PATH=/usr/bin/chromium npm run test:survey
-CHROMIUM_PATH=/usr/bin/chromium npm run test:business
+CHROMIUM_PATH=/usr/bin/chromium npm run test:hub
 ```
 
 Set `PORTFOLIO_URL` if testing another local port or the production preview. The script checks dialogs, focus, filtering, mobile navigation, five viewport widths, reduced motion, browser errors, and axe accessibility results. Screenshots are written to ignored `test-results/`. Automated checks do not replace manual accessibility review.
@@ -66,15 +66,11 @@ The Rollup override pins its official npm tarball because the registry’s full 
 - `src/components/PortfolioBanner.tsx` and `portfolio-banner.css`: the shared thin green banner used on the portfolio, demos, and service pages. New project pages should reuse it, with a back-to-portfolio link on the left and the page title/context on the right.
 - `index.html`: page title, description, and document language.
 
-The confirmed public email is `uthmansalama@gmail.com`, and LinkedIn and GitHub are set. Set `profile.email`, `linkedInUrl`, `githubUrl`, or `cvUrl` only to confirmed public details. Empty fields never become fake links. For a CV, place a public PDF in `public/` and set `cvUrl` to a relative path such as `uthman-salama-cv.pdf`, so the link works below `/portfolio/`. Portfolio enquiries use the on-page contact form; connect its Formspree endpoint as described below before publishing.
+The confirmed public email is `uthmansalama@gmail.com`, and LinkedIn and GitHub are set. Set `profile.email`, `linkedInUrl`, `githubUrl`, or `cvUrl` only to confirmed public details. Empty fields never become fake links. For a CV, place a public PDF in `public/` and set `cvUrl` to a relative path such as `uthman-salama-cv.pdf`, so the link works below `/portfolio/`. Visitors reach Uthman by email, LinkedIn, GitHub or the CV; there is no contact form.
 
 ## Add projects
 
-Project records in `src/content.ts` contain the problem, audience, solution, demo walkthrough, verification evidence, features, contribution, technology, decisions, and optional real demo/source URLs. Update a status only when supported by working evidence. Selected work leads with Survey Insights Studio, Form & Field, and Project Hub, followed by the portfolio itself. Each Read case study button opens an accessible dialog with a suggested workflow, design decisions, and honest limitations. Preview panels illustrate the real demonstrations; open a live demo to interact with it. Case studies describe implemented behaviour rather than unmeasured client outcomes, and distinguish controlled AI tests from variable live responses.
-
-## Form & Field v2: AI service guide
-
-The business homepage includes an optional AI guide below the three service cards. It sends only a consented 20–2,000-character space description to Cloudflare Workers AI via `/api/service-guide`, using the same free-demo quota as the other AI features. It can suggest a listed service with an explanation, follow-up questions and scope caveat, or return no match. Only an explicit visitor choice updates the existing calculator. Room count/add-ons remain selected and stale enquiry previews are cleared; AI cannot set prices or override calculator rules. A fictional home-office description is included. Run `npm run test:service-guide` against a build configured with `VITE_SERVICE_GUIDE_API_URL`; the GitHub Pages workflow already sets it. Tests mock inference and require no new credentials or AI usage.
+Project records in `src/content.ts` contain the problem, audience, solution, demo walkthrough, verification evidence, features, contribution, technology, decisions, and optional real demo/source URLs. Update a status only when supported by working evidence. The work section lists two Tech2Peace operations case studies and a small Make automation demo, then the Survey Insights Studio and Project Hub demos. Case studies and the Make demo use `sections` for their own headings. Run `npm run check:placeholders` after a build: it fails while any `[YOU FILL]`, `[ADD: …]` or similar placeholder is on a built page, and the pre-push hook and the Pages workflow run it too. Each Read case study button opens an accessible dialog with a suggested workflow, design decisions, and honest limitations. Preview panels illustrate the real demonstrations; open a live demo to interact with it. Case studies describe implemented behaviour rather than unmeasured client outcomes, and distinguish controlled AI tests from variable live responses.
 
 ## Hub v2: brief to reviewed plan
 
@@ -84,30 +80,18 @@ Configure the non-secret frontend variable `VITE_HUB_PLAN_API_URL` to the Worker
 
 ## Main interactions to check
 
-The homepage walkthrough above the project cards uses the latest approved cleaned voice recording and a portfolio-specific “Try the demos” ending. Its self-hosted MP4, optimised poster, and English WebVTT captions live in `public/media/`; the component and text transcript are in `src/components/Walkthrough.tsx`. Native controls, `playsInline`, and `preload="none"` keep playback optional without autoplay or an initial video download. The clip retains clearly labelled illustrative AI responses. Run `npm run test:walkthrough` against the production preview to verify real playback, captions, seeking, transcript, layout, and demo links.
-
-The homepage currently targets employment: the freelance Services section and its `services` data were removed, and the contact form asks recruiters for an optional organisation and role. Restore the section from Git history (before the recruiter contact-form change) when freelance work becomes the focus. The browser can autofill name, email and organisation.
-
-### Contact form delivery
-
-The visitor-journey checks include the CV PDF response, on-page service selection, contact failure/success states, demo navigation, CSV and report downloads, estimate links, and Hub backup/restore. Run the browser scripts against a production preview with all four endpoint variables configured. AI and email delivery tests intercept requests with controlled responses; they do not establish live inference quality or inbox delivery.
-
-The approved public endpoint is `https://formspree.io/f/xdeardkv`, configured as `VITE_CONTACT_FORM_URL` in the Pages build workflow. The recipient should be `uthmansalama@gmail.com`; complete any email verification Formspree requests. The endpoint is public, not an API secret. To replace it, update the workflow and rebuild Pages; use the same `VITE_CONTACT_FORM_URL` variable for local builds. Never put passwords or private API keys in a `VITE_` variable.
-
-The form submits directly to Formspree using JSON and stays on the portfolio. It displays success only after Formspree acknowledges acceptance; inbox arrival still depends on provider delivery and spam filtering. Network failures retain the typed fields and never retry automatically. Formspree processes the submitted personal information; its account limits and spam controls apply. Nothing is sent to Workers AI. Test an actual enquiry after configuration and confirm it arrives in the recipient inbox. A missing endpoint produces a clear error, not a false success.
-
 1. Section navigation and “Explore my work” scroll to the correct section.
 2. Project previews and titles open accessible native dialog details.
 3. Escape and the close button dismiss details; focus returns to the opener.
 4. Tab stays inside an open dialog.
-5. All three standalone demos — survey, business and project hub — are linked from selected work.
+5. Both standalone demos, survey and project hub, are linked from the work section.
 6. On mobile, Menu opens navigation, and selecting a section closes it.
 7. No horizontal overflow at small widths. Reduced-motion preferences disable smooth scrolling and transitions.
 
 ## Current limitations
 
 - The approved updated CV is downloadable from the contact section; the attached photo still needs a downloadable file.
-- Survey uses one CSV with five required rating columns and an optional feedback column (up to 5,000 rows and 2 MB). Live AI requires backend configuration and at most 100 selected comments; the public example is hand-written. No login, server database or analytics. Business enquiries are local previews with no external delivery.
+- Survey uses one CSV with five required rating columns and an optional feedback column (up to 5,000 rows and 2 MB). Live AI requires backend configuration and at most 100 selected comments; the public example is hand-written. No login, server database or analytics.
 - English only. Content is centralized for future translations; Spanish and Arabic navigation should be added only with real translations, and Arabic will need RTL verification.
 - The first implementation was created with AI coding assistance from Uthman’s requirements. His review, testing, and learning are ongoing; no technical seniority or completed client work is implied.
 
@@ -150,18 +134,6 @@ Use a UTF-8 comma-separated CSV of up to 2 MB and 5,000 response rows. Required 
 The page includes a format guide and a downloadable example. Every response must validate before any data is replaced. Failures preserve the current dataset and filters and show line/field errors, capped at 20. Successful loads reset filters and the question. Generated data is clearly fictional; imported data is labeled separately. The generator includes a nonblank feedback comment on every row, chosen from fictional templates and matched to satisfaction where present. These comments are not real feedback or model-generated. They are exported with ratings in the same CSV. Choose 10–100 generated rows to analyse the whole dataset within the AI request limit; larger datasets require a selection of at most 100 comments.
 
 All data resets to the sample on reload. Nothing is persisted or sent to a server. Download a CSV to retain imported or generated data. The table previews the first 100 filtered rows; calculations and downloads use all filtered rows. This keeps larger datasets usable on mobile.
-
-## Form & Field business demo
-
-Open `/portfolio/business/`. This is an original fictional interior-planning studio, not a real company or a client website. It includes responsive navigation, original SVG concept illustrations, three real service-detail pages, an interactive estimate, and a validated enquiry preview. All service pages are built as static HTML entries, supporting direct links and refreshes on GitHub Pages.
-
-Edit brand copy and layout in `src/business/App.tsx`, service packages and pricing in `src/business/model.ts`, original illustrations in `src/business/RoomScene.tsx`, and styling in `src/business/styles.css`. Service HTML entry files are under `business/services/`. Their paths must also be registered in `vite.config.ts` and `scripts/verify-build.mjs`.
-
-The illustrative USD rules are: room planning $180 per room, styling $120 per room, workspace refresh $220 per room, and 1–5 rooms. Optional palette ($45), shopping shortlist ($75), and feedback session ($30) are each charged once per project. The total is exactly the service rate times rooms plus selected extras. No purchases, taxes, furniture, installation, or real bookings are part of this demo.
-
-The enquiry requires a 2–80-character name, a valid email-shaped address, a 20–1,200-character brief, and acknowledgement of the demo. “Fill with sample details” supplies an explicitly fictional example. “Preview enquiry” validates and creates a local snapshot, labeled not sent. The visitor can download that snapshot as text. Editing any enquiry field or estimate clears the old preview. Reloading clears the form. No network delivery, server storage, payment, or appointment integration exists.
-
-`tests/business.test.ts` checks pricing, invalid options, validation boundaries, and the honest download text. `npm run test:business` exercises all pages, quote interactions, errors/focus, sample details, preview/download, direct refresh, mobile navigation, reduced motion, and accessibility.
 
 ### Project Hub
 

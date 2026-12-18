@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks a push while any built page still has an unfilled placeholder. Enabled by `npm install` (see "prepare").
+npm run build --silent >/dev/null || { echo "pre-push: build failed"; exit 1; }
+node scripts/check-placeholders.mjs

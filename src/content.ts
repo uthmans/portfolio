@@ -4,7 +4,7 @@ export const profile = {
   name: "Uthman Salama",
   headline: ["Programmes.", "Systems.", "Made useful."],
   introduction:
-    "I bring people, programmes and digital workflows together to help teams stay organised. Alongside my professional operations experience, I build independent websites and data tools with AI coding assistance.",
+    "I coordinate programmes and build the Airtable systems that keep them running.",
   availability: "Open to remote roles",
   email: "uthmansalama@gmail.com",
   linkedInUrl: "https://www.linkedin.com/in/uthman-s-7aa804304/",
@@ -12,82 +12,191 @@ export const profile = {
   cvUrl: "Uthman_Salama_CV_Master_2026.pdf",
 };
 
+export type Section = { heading: string; text?: string; list?: string[]; ordered?: boolean };
+
 export type Project = {
   id: string;
   title: string;
   category: string;
-  status: "Working demo" | "Personal website" | "In progress";
+  status: "Working demo" | "Small demo" | "Case study";
   description: string;
-  problem: string;
-  audience: string;
-  features: string[];
-  contribution: string;
   technology: string[];
-  decisions: string;
-  result: string;
-  walkthrough: string[];
-  verification: string[];
+  // Case studies and the Make demo use their own headings; the other demos use the fixed fields below.
+  sections?: Section[];
+  problem?: string;
+  audience?: string;
+  features?: string[];
+  contribution?: string;
+  decisions?: string;
+  result?: string;
+  walkthrough?: string[];
+  verification?: string[];
   demoUrl?: string;
+  demoLabel?: string;
   sourceUrl?: string;
+  // One line under the title, e.g. where the work happened or that it is a demo.
+  context?: string;
+  // Shown under the context line, e.g. a note about screenshots or a video.
+  media?: string;
+  // Screenshots in public/; the first one also previews the project on its card.
+  images?: { src: string; alt: string; caption: string; width: number; height: number }[];
 };
 
-export const portfolioProject: Project = {
-  id: "portfolio",
-  title: "A portfolio with a purpose",
-  category: "Personal website",
-  status: "Personal website",
+// Case studies from the 2026-12-18 draft. Tech2Peace sentences stay in the past tense (role ended September 2026).
+export const airtableProject: Project = {
+  id: "airtable",
+  title: "One Airtable system for a whole organisation",
+  category: "Operations case study",
+  status: "Case study",
   description:
-    "A responsive home for working demos, project case studies, my experience, and a downloadable CV.",
-  problem:
-    "Make it easy for hiring managers to understand my background and explore honest evidence of my work.",
-  audience: "Hiring managers, recruiters, and collaborators.",
-  features: [
-    "Responsive gallery of working demos and an ongoing application",
-    "Keyboard-accessible project details",
-    "Optional video walkthrough with English captions and a text transcript",
-    "Editable content and contact configuration",
-    "Reduced-motion support",
-  ],
-  contribution:
-    "I defined the audience, content, and visual direction, then refined the site through feedback and hands-on testing. AI coding assistance supported implementation and checks. I’m continuing to learn how to explain and maintain the code.",
-  technology: ["React", "TypeScript", "Vite", "CSS"],
-  decisions:
-    "Keep the portfolio fast and straightforward: no login, database, paid services, or unnecessary tracking. Feature working independent projects and show contact links only when confirmed.",
-  result:
-    "Visitors can explore working demos, understand how they were built, download my CV, and contact me directly. This is my own portfolio, not a commissioned client website.",
-  walkthrough: [
-    "Open a project case study and try its demo.",
-    "Explore my background and download the CV.",
-    "Use the contact link to start a conversation.",
-  ],
-  verification: [
-    "Browser checks cover project dialogs, keyboard focus, mobile navigation, and working demo links.",
-    "Layout checks cover five viewport widths, reduced motion, and automated accessibility scans.",
+    "An organisation-wide Airtable database I built from scratch at Tech2Peace. It held 10,000+ records and 700+ alumni.",
+  technology: ["Airtable", "Fillout", "Zite"],
+  context: "Tech2Peace · 2021–2026",
+  sections: [
+    {
+      heading: "The problem",
+      text: "Tech2Peace’s information lived in Excel files and Google Drive folders. Finding an alumnus, an expense or a follow-up meant searching several places.",
+    },
+    {
+      heading: "What I built",
+      text: "On my own and from scratch, I built the organisation-wide Airtable database. It linked applicants, events, projects, mentors, fundraising, expenses and follow-ups. It held 10,000+ records and 700+ alumni.",
+    },
+    {
+      heading: "How it worked",
+      text: "Tables for alumni, mentors, expenses and recruitment were connected. Automations replaced repeated manual steps, such as sending individual emails. Zite and Fillout tools sat on top for contracts, fundraising, event registration and feedback dashboards.",
+    },
+    {
+      heading: "Result",
+      text: "Finding information in the shared drive used to take 1–2 hours. In the Airtable database it took a few seconds. Saving new information was just as quick, because everything was recorded in one place.",
+    },
+    { heading: "Tools", text: "Airtable (bases, interfaces, automations), Fillout, Zite." },
   ],
 };
 
-export const transitProject: Project = {
-  id: "transit",
-  title: "Kufr Malik Transit",
-  category: "Community transport app",
-  status: "In progress",
-  description: "An ongoing Android and iPhone app for the Kufr Malik–Ramallah route, bringing driver availability, live location and passenger contact into one place.",
-  problem: "Help passengers see which vans are on the route and how many seats are left, while giving drivers a simple way to share their position without relying on scattered updates.",
-  audience: "Passengers and drivers travelling between Kufr Malik and Ramallah.",
-  features: ["Arabic and English, with light and dark themes", "Route drawing with each van's position and a driver directory", "Seats left, departure times and call or WhatsApp contact", "Driver sign-in with authorized access, locked with the phone's own screen lock", "Opt-in location sharing that keeps working with the app in the background"],
-  contribution: "I am developing and refining the app around local transport needs and phone feedback. AI coding assistance supports implementation and testing as I continue learning to maintain the application.",
-  technology: ["Flutter", "Dart", "Supabase", "Android & iOS"],
-  decisions: "The first version was a web app, but a phone browser stops sending GPS as soon as the driver leaves the page, so drivers showed as offline mid-trip. I rebuilt it as a phone app: location sharing runs as a visible background service on Android and with the location indicator on iPhone, and only while the driver has turned it on. Driver tools require authorized access. A prepared WhatsApp message is not a confirmed reservation: the passenger must send it and wait for the driver's confirmation. Availability and location should not be treated as guaranteed arrival times.",
-  result: "The phone app builds for Android and iPhone and brings route information, live driver positions and contact into one place. Work continues on a driver trial and refinements from user feedback.",
-  walkthrough: ["The app is not yet published while it is prepared for a driver trial. This case study describes the current build."],
-  verification: ["Automated checks cover the route maths, driver access, location publishing and passenger contact flows, and every change builds for Android and iPhone.", "Background location on real drivers' phones still needs a trial on the route. This case study will evolve with the project."],
-  // Demo link hidden until the app is published.
+export const recruitmentProject: Project = {
+  id: "recruitment",
+  title: "From a colour-coded spreadsheet to a recruitment pipeline",
+  category: "Operations case study",
+  status: "Case study",
+  description:
+    "Fillout application forms connected to Airtable, with one shared record and a status for every applicant.",
+  technology: ["Airtable", "Fillout"],
+  context: "Tech2Peace · 2021–2026",
+  sections: [
+    {
+      heading: "The problem",
+      text: "Applicants lived in one Excel sheet, colour-coded by status. Fields did not always match, so duplicates were hard to spot, and typos made it worse. One wrong move could shift rows or columns and put John’s details into Max’s record.",
+    },
+    {
+      heading: "What I built",
+      text: "Fillout application forms connected to Airtable. Reviewers and interviewers assessed applicants in one shared record. Fillout forms and a calendar handled interview scheduling and captured interview notes. I added statuses to every applicant record, for example: booked an interview, did not show up.",
+    },
+    {
+      heading: "Result",
+      list: [
+        "Cleaner data: one record per applicant, so duplicates and mismatched fields were easy to catch, and records could no longer slip out of line.",
+        "Easier screening: reviewers saw the same structured record for every applicant.",
+        "Easier re-use: status history let us see who had booked an interview and not shown up, and bring suitable applicants back for later programmes.",
+      ],
+    },
+  ],
+};
+
+// The 60-second screen recording can be added later with `media` (or as a video).
+export const makeProject: Project = {
+  id: "make",
+  title: "Duplicate-proof applications: Fillout, Airtable and Make",
+  category: "Automation demo",
+  status: "Small demo",
+  description:
+    "Every new application is checked against the existing records, and a repeat applicant updates their record instead of creating a second one.",
+  technology: ["Fillout", "Airtable", "Make"],
+  context: "Small demo · Built with AI assistance (Claude Code)",
+  images: [
+    {
+      src: "media/make-demo/make-scenario.png",
+      caption: "The Make scenario",
+      alt: "Make scenario “Integration Airtable, Email”. A Fillout Forms trigger feeds an Airtable lookup and an “Applicant Outcome” router. The “No duplicate found” route sends a new-applicant email. The “Duplicate found” route updates the applicant, sends an existing-applicant email and deletes the extra Airtable record.",
+      width: 1350,
+      height: 420,
+    },
+    {
+      src: "media/make-demo/fillout-form.png",
+      caption: "The Fillout form",
+      alt: "The demo Fillout application form as a visitor sees it, with empty Name, Email and Interest fields and a Submit button.",
+      width: 760,
+      height: 470,
+    },
+    {
+      src: "media/make-demo/airtable-table.png",
+      caption: "The Airtable table after testing",
+      alt: "Airtable table “Make Demo - Applicants” with Name, Email, Interest, Status and Submitted at columns. Two demo applicants, one row each, both with the status “New Booked”.",
+      width: 1034,
+      height: 264,
+    },
+    {
+      src: "media/make-demo/airtable-status-field.png",
+      caption: "The Status field and its default",
+      alt: "Settings for the Status single-select field in Airtable, with the options New Booked, No-show and Completed. The default value is New Booked.",
+      width: 590,
+      height: 532,
+    },
+    {
+      src: "media/make-demo/make-router-filters.png",
+      caption: "The two route filters",
+      alt: "The two router filters in Make side by side. “No duplicate found” passes when the number of matching Airtable records equals 1. “Duplicate found” passes when it is greater than 1.",
+      width: 920,
+      height: 580,
+    },
+  ],
+  sections: [
+    {
+      heading: "The idea",
+      text: "In my recruitment work at Tech2Peace, the old Excel sheet made duplicates hard to spot. Fields did not always match, typos crept in, and one wrong move could shift rows. This small demo shows the same fix in a form anyone can see: every new application is checked against the existing records, and a repeat applicant updates their record instead of creating a second one.",
+    },
+    {
+      heading: "How it works",
+      ordered: true,
+      list: [
+        "A person submits a Fillout application form (name, email, interest).",
+        "Fillout saves the entry in an Airtable table. New records start with the status “New Booked” (a default set on the Status field).",
+        "Make picks up the submission and asks Airtable whether that email already exists. The check ignores upper and lower case, so Max@x.com and max@x.com count as the same person.",
+        "New applicant: Make sends a confirmation email.",
+        "Repeat applicant: Make updates the original record with the latest details, deletes the extra row the form just created, and sends a “we already have your application” email.",
+      ],
+    },
+    {
+      heading: "What I tested",
+      text: "Three submissions on demo data. The table ended with exactly one row per person.",
+      list: [
+        "A new applicant: one record created, confirmation email sent.",
+        "The same email in a different case: the original record updated, the extra row removed, a different email sent.",
+        "A second new applicant: a second record created.",
+      ],
+    },
+    {
+      heading: "What I learned",
+      text: "My first version assumed Make would create the record, but Fillout had already created it, so every applicant looked like a duplicate of themselves. I found this by testing with a table I knew was empty, then moved the logic to count matches instead of creating a second row.",
+    },
+    {
+      heading: "Tools",
+      text: "Fillout, Airtable, Make (beginner level; this is a small demo, not a production system).",
+    },
+    {
+      heading: "Limits, stated honestly",
+      list: [
+        "Demo data only, no real applicants.",
+        "It depends on Fillout’s row being in Airtable by the time Make looks; a slow sync could misroute one submission.",
+        "It handles one repeat per person; a production version would merge more than two records.",
+      ],
+    },
+  ],
 };
 
 export const surveyProject: Project = {
   id: "survey",
   title: "Survey Insights Studio",
-  category: "Data tool",
+  category: "Feedback and programme-evaluation tool",
   status: "Working demo",
   description:
     "Turn survey responses into clear charts and AI feedback themes, with original comments beside each finding and downloadable reports.",
@@ -111,6 +220,8 @@ export const surveyProject: Project = {
   decisions:
     "A single CSV uses five required rating columns plus an optional feedback column. Charts and written feedback share the same dataset and filters. Data stays in the tab and resets on reload; download to keep it. Invalid files preserve the current dataset. Missing ratings are excluded from averages and percentages. The hand-written feedback example is fictional, not AI-generated. An AI request sends selected anonymised comments to Cloudflare Workers AI after consent, using its free daily allowance. Requests support at most 100 comments, with public-demo usage limits and no paid-provider fallback. Source-ID validation does not guarantee accurate interpretations. The application does not persist feedback on its server; provider processing terms apply. There is no login.",
   demoUrl: "survey/",
+  demoLabel: "Try the live demo",
+  context: "Demo with fictional data, not a tool used at Tech2Peace · Built with AI coding assistance",
   result:
     "A single dataset powers both the rating charts and written-feedback analysis. Visitors can check the original responses behind a finding and export the results for further review.",
   walkthrough: [
@@ -126,59 +237,13 @@ export const surveyProject: Project = {
   ],
 };
 
-export const businessProject: Project = {
-  id: "business",
-  title: "A small business, online",
-  category: "Business website",
-  status: "Working demo",
-  description:
-    "Form & Field: a fictional interiors studio with an AI service guide, clear service pages, fixed-rule estimates, and a validated enquiry preview.",
-  problem:
-    "Help visitors understand a service, compare clear pricing, and take a useful next step without misleading them about bookings or delivery.",
-  audience:
-    "Potential customers of a fictional interior-planning studio, and people evaluating website design and interaction work.",
-  features: [
-    "Original responsive brand and illustrated concept spaces",
-    "Three service pages with scope and illustrative pricing",
-    "Room-count and add-on quote calculator with explicit rules",
-    "Accessible enquiry validation and sample details",
-    "Local enquiry preview and a downloadable text summary",
-    "AI service suggestions with explanations, scope limits and follow-up questions",
-    "Explicit handoff to the calculator with listed pricing and preserved room/add-on choices",
-  ],
-  contribution:
-    "I chose the service journey, refined the brand and navigation, and tested the estimate and enquiry flow. I then added an optional AI guide with an explicit handoff to the calculator. AI coding assistance supported the design, implementation, illustrations, and checks. I’m learning to explain and maintain the work.",
-  technology: [
-    "React",
-    "TypeScript",
-    "Cloudflare Workers AI",
-    "Original SVG illustrations",
-  ],
-  decisions:
-    "Form & Field is fictional. Prices are illustrative USD amounts; this is not a real business offer. Only a description you approve is sent to Cloudflare Workers AI, sharing the portfolio’s free-demo limits. AI suggests a listed service or asks for clarification; it does not set prices or provide construction or safety assessments. You choose whether to apply a suggestion. The form creates a local preview only: no enquiry, booking, or payment is sent. No client testimonials, completed client projects, or real business contact details are invented. Enquiry data resets on reload; download to keep the preview.",
-  demoUrl: "business/",
-  result:
-    "Visitors can understand the services, get a guided recommendation, and build an estimate before previewing an enquiry. The fictional studio demonstrates a service website journey without presenting a demo as a real booking system.",
-  walkthrough: [
-    "Explore a service page and its scope.",
-    "Use the fictional home-office brief in the AI service guide.",
-    "Apply the recommendation to the calculator, then change the room count or add-ons.",
-    "Fill with sample details, preview the enquiry, and download its summary. Nothing is sent.",
-  ],
-  verification: [
-    "Pricing checks verify room rates and one-time add-ons independently of AI output.",
-    "Browser checks cover service links, calculator scrolling, form validation, mobile layouts, and accessibility.",
-    "The guide handoff preserves rooms and add-ons, clears stale enquiry previews, and rejects unknown services. Unclear or out-of-scope requests can return no recommendation.",
-  ],
-};
-
 export const hubProject: Project = {
   id: "hub",
   title: "Project Hub",
-  category: "Project management tool",
+  category: "Project planning and tracking",
   status: "Working demo",
   description:
-    "Turn a client brief into an editable AI project plan, then track projects, tasks and budgets in a browser-local workspace with downloadable backups.",
+    "Turn a project brief into an editable AI project plan, then track projects, tasks and budgets in a browser-local workspace with downloadable backups.",
   problem:
     "Bring scattered project details and next steps into one view, while keeping budget and task calculations clear.",
   audience: "Anyone organising a small set of projects, budgets and next steps.",
@@ -203,6 +268,8 @@ export const hubProject: Project = {
   decisions:
     "Starting projects and clients are fictional. The optional planner sends only the brief you approve to Cloudflare Workers AI, sharing the free-demo allowance with Survey Insights. AI suggestions require review and are not agreed scope or pricing. Nothing is added until you confirm; new projects start as Planned, with unchecked tasks and no spend. Leave dates blank if undecided; an unset budget is tracked as $0 until edited. Projects stay in this browser, with no accounts or multi-device sync. Download backups to keep a copy. Invalid backups preserve the workspace. Project stages and task completion are independent.",
   demoUrl: "hub/",
+  demoLabel: "Try the Project Hub",
+  context: "Demo with fictional data, not a tool used at Tech2Peace · Built with AI coding assistance",
   result:
     "A brief can become an editable starting plan, then a project with tasks and a budget in one workspace. Review stays with the visitor. This is a browser-local demo, not a shared team platform.",
   walkthrough: [
@@ -228,4 +295,5 @@ export const experienceTools = [
   "WordPress / Elementor",
   "Microsoft 365",
   "Zoom",
+  "Make · Zapier (beginner)",
 ];

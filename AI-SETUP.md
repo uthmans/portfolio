@@ -10,7 +10,9 @@ Open the Hub and expand **Plan a project with AI**. Paste an anonymised brief of
 
 The planner has no paid fallback and shares the 3/hour per IP and 20/day global allowance with survey analysis. Existing OpenAI-era and new Workers AI configuration remain separate; do not create another API key. Local verification: build with both public endpoint variables, start the production preview and run `npm run test:hub-planner` (mocked inference), `npm run test:hub`, `npm test`, `npm run worker:check` and `npm run worker:test`. The simulator covers both routes, while live inference/model-quality evaluation for the planner still needs a post-deployment check.
 
-## Form & Field v2: service guide
+## Service guide endpoint (Form & Field, retired)
+
+The Form & Field pages were removed from the site in December 2026. The Worker still serves this endpoint; remove it from `worker/index.mjs` if it is no longer wanted.
 
 The shared Worker also serves `/api/service-guide`. The frontend build variable is `VITE_SERVICE_GUIDE_API_URL=https://portfolio.uthmansalama.workers.dev/api/service-guide`, supplied by the GitHub Pages workflow. No additional key, binding or paid plan is needed; requests use the same model and shared allowance as survey analysis and Hub planning. Health includes `serviceGuideEndpoint` after the new backend deploys.
 

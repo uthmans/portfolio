@@ -62,7 +62,7 @@
 
 ## Core portfolio projects complete
 
-The portfolio, Survey Insights Studio, Form & Field and Freelancer Project Hub have working first versions. Focus on presenting and improving this work rather than showing unfinished concepts on the public home page.
+The portfolio now leads with Tech2Peace operations case studies and a small Make demo, followed by the Survey Insights Studio and Project Hub demos. Form & Field and the Kufr Malik Transit section were removed from the site in December 2026.
 
 Possible future improvements remain internal ideas: genuine translations, a real enquiry backend if authorised, or Document Q&A only with a real integration, server-side secrets, cost limits and evaluation. No AI assistant is currently promised or represented as completed.
 
