@@ -49,7 +49,7 @@ export const airtableProject: Project = {
   category: "Operations case study",
   status: "Case study",
   description:
-    "An organisation-wide Airtable database I built from scratch at Tech2Peace. It held 10,000+ records and 700+ alumni.",
+    "The Airtable workspace I built and maintained alone at Tech2Peace: about a dozen databases, 10,000+ records and 700+ alumni.",
   technology: ["Airtable", "Fillout", "Zite"],
   context: "Tech2Peace · 2021–2026",
   sections: [
@@ -59,11 +59,11 @@ export const airtableProject: Project = {
     },
     {
       heading: "What I built",
-      text: "On my own and from scratch, I built the organisation-wide Airtable database. It linked applicants, events, projects, mentors, fundraising, expenses and follow-ups. It held 10,000+ records and 700+ alumni.",
+      text: "I built the whole Tech2Peace Airtable workspace myself, from scratch. It grew to about a dozen databases, including a fundraising CRM, budget and expenses, the recruitment process and an applicants database. Others covered mentors, scholarships, survey data and equipment tracking. Together they held 10,000+ records and 700+ alumni.",
     },
     {
       heading: "How it worked",
-      text: "Tables for alumni, mentors, expenses and recruitment were connected. Automations replaced repeated manual steps, such as sending individual emails. Zite and Fillout tools sat on top for contracts, fundraising, event registration and feedback dashboards.",
+      text: "I maintained the workspace on my own and kept it updated for regular use. Linked tables connected alumni, mentors, expenses and recruitment. Automations replaced repeated manual steps, such as sending individual emails. Zite and Fillout tools sat on top for contracts, fundraising, event registration and feedback dashboards. The workspace also held a compliance tracker, vendor management, a project management workspace and a business roadmap.",
     },
     {
       heading: "Result",
@@ -102,7 +102,6 @@ export const recruitmentProject: Project = {
   ],
 };
 
-// The 60-second screen recording can be added later with `media` (or as a video).
 export const makeProject: Project = {
   id: "make",
   title: "Duplicate-proof applications: Fillout, Airtable and Make",
@@ -111,7 +110,7 @@ export const makeProject: Project = {
   description:
     "Every new application is checked against the existing records, and a repeat applicant updates their record instead of creating a second one.",
   technology: ["Fillout", "Airtable", "Make"],
-  context: "Small demo · Built with AI assistance (Claude Code)",
+  context: "Small demo · Built with AI assistance",
   images: [
     {
       src: "media/make-demo/make-scenario.png",
@@ -205,12 +204,9 @@ export const surveyProject: Project = {
   audience:
     "People exploring feedback and learning to interpret survey results.",
   features: [
-    "12 original fictional sample responses and a random fictional-data generator",
     "Validated CSV import with a format guide and downloadable example",
     "Two rating questions with track and format filters",
     "Response counts, distributions, and means",
-    "Explicit missing-value rules and an unanswered state",
-    "Filtered CSV download and a source-row table",
     "One CSV import for ratings and optional written feedback, with expandable source-linked findings",
     "Downloadable feedback reports and live AI analysis through Cloudflare Workers AI",
   ],
@@ -218,7 +214,7 @@ export const surveyProject: Project = {
     "I defined the feedback workflow and refined it through testing: one dataset for charts and written comments, fewer controls, and expandable findings beside their source responses. AI coding assistance supported implementation and checks. I’m learning to explain and maintain the work.",
   technology: ["React", "TypeScript", "Cloudflare Workers AI", "CSV"],
   decisions:
-    "A single CSV uses five required rating columns plus an optional feedback column. Charts and written feedback share the same dataset and filters. Data stays in the tab and resets on reload; download to keep it. Invalid files preserve the current dataset. Missing ratings are excluded from averages and percentages. The hand-written feedback example is fictional, not AI-generated. An AI request sends selected anonymised comments to Cloudflare Workers AI after consent, using its free daily allowance. Requests support at most 100 comments, with public-demo usage limits and no paid-provider fallback. Source-ID validation does not guarantee accurate interpretations. The application does not persist feedback on its server; provider processing terms apply. There is no login.",
+    "Charts and written feedback share one CSV dataset and the same filters. Data stays in the tab, and missing ratings are left out of averages. An AI request sends only approved, anonymised comments to Cloudflare Workers AI.",
   demoUrl: "survey/",
   demoLabel: "Try the live demo",
   context: "Demo with fictional data, not a tool used at Tech2Peace · Built with AI coding assistance",
@@ -248,14 +244,11 @@ export const hubProject: Project = {
     "Bring scattered project details and next steps into one view, while keeping budget and task calculations clear.",
   audience: "Anyone organising a small set of projects, budgets and next steps.",
   features: [
-    "Three original fictional projects to explore",
     "Create, edit and delete projects with validated USD amounts",
     "Task checklists, project stages and due dates",
     "Search, stage and overdue filters with matching summary totals",
     "Browser-local saving, JSON backup and validated restore",
-    "Empty states and explicit confirmation before replacing a workspace",
     "AI brief-to-plan drafts with editable tasks, clarification questions and potential risks",
-    "Explicit review before adding a draft; budgets and deadlines are set manually",
   ],
   contribution:
     "I set the goals and chose a project workspace to demonstrate useful application workflows. The implementation and AI planning integration were built with AI coding assistance, including calculation, persistence, validation, and browser checks. I chose an editable review step before adding suggestions, with budgets and dates kept under the visitor’s control. I’m learning to explain and maintain the work.",
@@ -266,7 +259,7 @@ export const hubProject: Project = {
     "Browser localStorage",
   ],
   decisions:
-    "Starting projects and clients are fictional. The optional planner sends only the brief you approve to Cloudflare Workers AI, sharing the free-demo allowance with Survey Insights. AI suggestions require review and are not agreed scope or pricing. Nothing is added until you confirm; new projects start as Planned, with unchecked tasks and no spend. Leave dates blank if undecided; an unset budget is tracked as $0 until edited. Projects stay in this browser, with no accounts or multi-device sync. Download backups to keep a copy. Invalid backups preserve the workspace. Project stages and task completion are independent.",
+    "Starting projects are fictional, and nothing is added until you confirm. An AI request sends only the brief you approve to Cloudflare Workers AI, so leave out personal details. Projects stay in this browser, so download a backup to keep a copy.",
   demoUrl: "hub/",
   demoLabel: "Try the Project Hub",
   context: "Demo with fictional data, not a tool used at Tech2Peace · Built with AI coding assistance",

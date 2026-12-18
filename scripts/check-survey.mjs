@@ -31,7 +31,7 @@ try {
   );
   assert.match(
     await page.getByRole("dialog").innerText(),
-    /Invalid files preserve the current dataset/,
+    /sends only approved, anonymised comments to Cloudflare Workers AI/,
   );
   await page.keyboard.press("Escape");
   await page
