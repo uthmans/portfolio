@@ -1356,7 +1356,7 @@ h2 em,
 /* 2026-12 restructure: text-only hero, three case-study cards, contact without the form. */
 .contact-section { grid-template-columns: minmax(0, 1fr); }
 .more-work-grid-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.more-work-note { max-width: 620px; color: var(--muted); font-size: var(--text-small); margin-top: -8px; }
+.more-work-note { max-width: 620px; color: var(--muted); font-size: var(--text-small); margin: -8px 0 20px; }
 @media (max-width: 1000px) {
   .more-work-grid-three { grid-template-columns: minmax(0, 1fr); }
 }
@@ -1390,4 +1390,15 @@ h2 em,
   .hero-record { justify-self: stretch; max-width: none; margin-top: 8px; }
   .record-card { padding: 20px; }
   .record-extra { display: none !important; }
+}
+/* Two Tech2Peace case studies: equal-height cards, actions pinned to the bottom. */
+.more-work-grid-cases { align-items: stretch; }
+.more-work-grid-cases .more-work-card { display: flex; flex-direction: column; }
+.more-work-grid-cases .more-work-actions { margin-top: auto; }
+/* A full-row card with a screenshot: text left, screenshot right. */
+.more-work-grid-single .more-work-card:has(.more-work-preview) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 40px; align-items: start; }
+.more-work-grid-single .more-work-card:has(.more-work-preview) .more-work-preview { grid-column: 2; grid-row: 1 / span 4; margin-bottom: 0; }
+@media (max-width: 760px) {
+  .more-work-grid-single .more-work-card:has(.more-work-preview) { display: block; }
+  .more-work-grid-single .more-work-card:has(.more-work-preview) .more-work-preview { margin-bottom: 20px; }
 }

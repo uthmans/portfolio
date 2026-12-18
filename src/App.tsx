@@ -339,8 +339,8 @@ export default function App() {
           </div>
           <div className="more-work" aria-labelledby="operations-heading">
             <h3 id="operations-heading">Operations case studies</h3>
-            <div className="more-work-grid more-work-grid-three">
-              {[airtableProject, recruitmentProject, makeProject].map((project) => (
+            <div className="more-work-grid more-work-grid-cases">
+              {[airtableProject, recruitmentProject].map((project) => (
                 <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />
               ))}
             </div>
@@ -348,9 +348,12 @@ export default function App() {
           <div className="more-work" aria-labelledby="demos-heading">
             <h3 id="demos-heading">Demo tools</h3>
             <p className="more-work-note">
-              Survey Insights Studio and Project Hub are demos with fictional
-              data. They were not tools used at Tech2Peace.
+              The Make demo, Survey Insights Studio and Project Hub are demos
+              with fictional data. They were not tools used at Tech2Peace.
             </p>
+            <div className="more-work-grid more-work-grid-single">
+              <ProjectCard project={makeProject} onOpen={setSelectedProject} />
+            </div>
           </div>
           <article
             id="project-survey"
