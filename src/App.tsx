@@ -1,18 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import Chart from "./survey/Chart";
-import ContactForm from "./components/ContactForm";
-import Walkthrough from "./components/Walkthrough";
-import TransitVideo from "./components/TransitVideo";
-import RoomScene from "./business/RoomScene";
 import { sample, summarize } from "./survey/data";
 import {
+  airtableProject,
   experienceTools,
-  portfolioProject,
+  makeProject,
+  recruitmentProject,
   surveyProject,
-  businessProject,
   profile,
   hubProject,
-  transitProject,
   type Project,
 } from "./content";
 
@@ -83,7 +79,7 @@ function ProjectDetails({
         <>
           <div className="dialog-top">
             <span className="eyebrow">
-              Case study · {project.category}
+              {project.status === "Case study" ? project.category : `Case study · ${project.category}`}
             </span>
             <button
               className="close-button"
@@ -95,21 +91,49 @@ function ProjectDetails({
           </div>
           <h2 id="project-detail-title">{project.title}</h2>
           <p className="dialog-intro">{project.description}</p>
-          <p className="case-study-context">
-            {project.status === "In progress" ? "Ongoing application · " : project.demoUrl ? "Fictional demo · " : "Personal website · "}
-            Built with AI coding assistance · {project.status}
-          </p>
+          {project.context && <p className="case-study-context">{project.context}</p>}
+          {project.media && <p className="case-study-context">{project.media}</p>}
+          {project.images && (
+            <div className="case-study-gallery">
+              {project.images.map((image) => (
+                <figure key={image.src}>
+                  {/* Opens the PNG in a new tab, where phones can pinch-zoom the full-size image. */}
+                  <a href={import.meta.env.BASE_URL + image.src} target="_blank" rel="noreferrer">
+                    <img src={import.meta.env.BASE_URL + image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+                  </a>
+                  <figcaption>{image.caption} · <span>tap to open full size</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           {project.demoUrl && (
             <a className="text-button case-study-demo" href={project.demoUrl}>
-              {project.status === "In progress" ? "Explore the current app" : "Try the demo"} <Arrow />
+              Try the demo <Arrow />
             </a>
           )}
+          {project.sections ? (
+            project.sections.map((section) => (
+              <div className="detail-block" key={section.heading}>
+                <h3>{section.heading}</h3>
+                {section.text && <p>{section.text}</p>}
+                {section.list &&
+                  (section.ordered ? (
+                    <ol>{section.list.map((item) => <li key={item}>{item}</li>)}</ol>
+                  ) : (
+                    <ul>{section.list.map((item) => <li key={item}>{item}</li>)}</ul>
+                  ))}
+              </div>
+            ))
+          ) : (
+            <>
           <div className="detail-block">
             <h3>The problem</h3>
             <p>{project.problem}</p>
-            <p>
-              <strong>For:</strong> {project.audience}
-            </p>
+            {project.audience && (
+              <p>
+                <strong>For:</strong> {project.audience}
+              </p>
+            )}
           </div>
           <div className="detail-block">
             <h3>My role & AI assistance</h3>
@@ -126,27 +150,27 @@ function ProjectDetails({
           <div className="detail-block">
             <h3>Try the workflow</h3>
             <ol>
-              {project.walkthrough.map((step) => (
+              {project.walkthrough?.map((step) => (
                 <li key={step}>{step}</li>
               ))}
             </ol>
           </div>
-          <details className="detail-block case-study-features">
+          {!!project.features?.length && <details className="detail-block case-study-features">
             <summary>All features in this version</summary>
             <ul>
-              {project.features.map((feature) => (
+              {project.features?.map((feature) => (
                 <li key={feature}>{feature}</li>
               ))}
             </ul>
-          </details>
+          </details>}
           <div className="detail-block">
             <h3>How it was checked</h3>
             <ul>
-              {project.verification.map((check) => (
+              {project.verification?.map((check) => (
                 <li key={check}>{check}</li>
               ))}
             </ul>
-            {project.demoUrl && project.status !== "In progress" && (
+            {project.demoUrl && (
               <p className="case-study-testing-note">
                 Automated AI checks use controlled responses. Live AI wording
                 can vary; review suggestions before using them. The demos share
@@ -154,6 +178,8 @@ function ProjectDetails({
               </p>
             )}
           </div>
+            </>
+          )}
           <div className="tags">
             {project.technology.map((tech) => (
               <span key={tech}>{tech}</span>
@@ -169,6 +195,23 @@ function ProjectDetails({
         </>
       )}
     </dialog>
+  );
+}
+
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
+  return (
+    <article id={`project-${project.id}`} className="more-work-card">
+      <div className="project-meta"><span>{project.category}</span>{project.status !== "Case study" && <span className="status">{project.status}</span>}</div>
+      {project.images && (
+        <img className="more-work-preview" src={import.meta.env.BASE_URL + project.images[0].src} alt={project.images[0].alt} width={project.images[0].width} height={project.images[0].height} loading="lazy" decoding="async" />
+      )}
+      <h3>{project.title}</h3>
+      <p>{project.description}</p>
+      <div className="more-work-actions">
+        {project.demoUrl && <a className="text-button" href={project.demoUrl}>{project.demoLabel ?? "Try the demo"} <Arrow /></a>}
+        <button className="text-button" aria-label={`Read case study: ${project.title}`} onClick={() => onOpen(project)}>Read case study <Arrow /></button>
+      </div>
+    </article>
   );
 }
 
@@ -199,7 +242,7 @@ export default function App() {
         <span className="header-name">
           Uthman Salama
           <br />
-          <small>Independent portfolio</small>
+          <small>Programme operations</small>
         </span>
         <button
           className="menu-toggle"
@@ -233,7 +276,7 @@ export default function App() {
       <main id="main">
         <section className="hero" aria-labelledby="hero-heading">
           <div className="hero-meta">
-            <span className="eyebrow">Programme operations & digital systems</span>
+            <span className="eyebrow">Programme & project operations · Digital systems</span>
             <span className="availability">
               <i />
               {profile.availability}
@@ -249,7 +292,7 @@ export default function App() {
                 <span>{profile.headline[2]}</span>
               </h1>
               <p>{profile.introduction}</p>
-              <p className="hero-experience">More than five years at Tech2Peace: programme delivery, community coordination and Airtable systems with 10,000+ records. <a href="#about">More about my experience <Arrow /></a></p>
+              <p className="hero-experience">At Tech2Peace I coordinated 20+ residential seminars and built a 10,000+ record Airtable database. <a href="#about">More about my experience <Arrow /></a></p>
               <a className="primary-link" href="#work">
                 Explore my work{" "}
                 <span className="arrow-down">
@@ -257,51 +300,25 @@ export default function App() {
                 </span>
               </a>
             </div>
-            <figure className="hero-art">
-              <div className="phone" aria-hidden="true">
-                <div className="phone-bar">Kufr Malik Transit</div>
-                <div className="phone-card">
-                  <div className="phone-row">
-                    <strong>Driver route</strong>
-                    <span className="phone-legend"><i className="live" />Live <i />Last seen</span>
-                  </div>
-                  <div className="phone-route">
-                    <span className="van live" style={{ left: "24%" }}>4 seats</span>
-                    <span className="van live" style={{ left: "62%", "--drop": "30px" } as CSSProperties}>Full</span>
-                    <span className="van" style={{ left: "88%", "--drop": "60px" } as CSSProperties}>Last seen</span>
-                    <div className="road">
-                      {[0, 22.6, 37, 52.6, 75.6, 100].map((p) => <b key={p} style={{ left: `${p}%` }} />)}
-                      <i className="live" style={{ left: "24%" }} />
-                      <i className="live" style={{ left: "62%" }} />
-                      <i style={{ left: "88%" }} />
-                    </div>
-                    <div className="phone-row phone-ends"><span>Kufr Malik</span><span>Ramallah</span></div>
-                  </div>
+            <figure className="hero-record">
+              <div className="record-card" aria-hidden="true">
+                <div className="record-top">
+                  <span>Applicants</span>
+                  <span>Shared base</span>
                 </div>
-                <div className="phone-card">
-                  <div className="phone-row">
-                    <strong>Silwad · To Ramallah</strong>
-                    <span className="phone-leaving">In 4 min</span>
-                  </div>
-                  <div className="road road-small">
-                    {[0, 22.6, 37, 52.6, 75.6, 100].map((p) => <b key={p} style={{ left: `${p}%` }} />)}
-                    <i className="live" style={{ left: "24%" }} />
-                  </div>
-                  <p>4 seats available</p>
-                  <div className="phone-actions"><span className="call">Call</span><span>WhatsApp</span></div>
-                </div>
+                <p className="record-name">Lina Haddad</p>
+                <dl className="record-fields">
+                  <div><dt>Email</dt><dd>lina.haddad@example.com</dd></div>
+                  <div><dt>Programme</dt><dd>Residential seminar</dd></div>
+                  <div><dt>Status</dt><dd><mark>New Booked</mark></dd></div>
+                  <div><dt>Interview</dt><dd>Booked · reviewer notes added</dd></div>
+                  <div><dt>Events</dt><dd><span className="record-link">Alumni meetup</span><span className="record-link">Hackathon</span></dd></div>
+                  <div className="record-extra"><dt>Mentor</dt><dd><span className="record-link">1 linked record</span></dd></div>
+                  <div className="record-extra"><dt>Follow-up</dt><dd>Confirmation email sent automatically</dd></div>
+                </dl>
               </div>
-              <figcaption>Kufr Malik Transit, the phone app I’m building for Android and iPhone. Sample data.</figcaption>
+              <figcaption>Illustration of one applicant record in a shared Airtable base. Fictional data.</figcaption>
             </figure>
-          </div>
-          <div className="hero-footer">
-            <span>Based in Ramallah, Palestine</span>
-            <span>
-              Scroll to explore{" "}
-              <span className="arrow-down">
-                <Arrow />
-              </span>
-            </span>
           </div>
         </section>
 
@@ -313,33 +330,28 @@ export default function App() {
           <div className="section-heading">
             <div>
               <span className="eyebrow">Selected work</span>
-              <h2 id="work-heading">
-                A place for things
-                <br />
-                that work.
-              </h2>
+              <h2 id="work-heading">Operations work and small tools</h2>
             </div>
             <p>
-              Working websites, data tools, and AI workflows.{" "}
-              <br />
-              Try a demo or read the decisions behind the build.
+              Case studies from Tech2Peace first, then demo tools built with AI
+              assistance.
             </p>
           </div>
-          <article id="project-transit" className="featured-project transit-feature">
-            <div className="transit-feature-visual">
-              <span className="eyebrow">Currently building · Community transport</span>
-              <TransitVideo />
-              <span className="transit-preview-note">Real app screens with fictional drivers · Arabic & English · Android & iPhone</span>
+          <div className="more-work" aria-labelledby="operations-heading">
+            <h3 id="operations-heading">Operations case studies</h3>
+            <div className="more-work-grid more-work-grid-three">
+              {[airtableProject, recruitmentProject, makeProject].map((project) => (
+                <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />
+              ))}
             </div>
-            <div className="featured-copy">
-              <div className="project-meta"><span>{transitProject.category}</span><span className="status"><i />In progress</span></div>
-              <h3>{transitProject.title}</h3>
-              <p>{transitProject.description}</p>
-              <div className="tags"><span>Arabic & English</span><span>Android & iPhone app</span></div>
-              {transitProject.demoUrl && <a className="text-button" href={transitProject.demoUrl}>Explore the current app <Arrow /></a>}
-              <button className="text-button survey-details-button" aria-label={`Read case study: ${transitProject.title}`} onClick={() => setSelectedProject(transitProject)}>Read case study <Arrow /></button>
-            </div>
-          </article>
+          </div>
+          <div className="more-work" aria-labelledby="demos-heading">
+            <h3 id="demos-heading">Demo tools</h3>
+            <p className="more-work-note">
+              Survey Insights Studio and Project Hub are demos with fictional
+              data. They were not tools used at Tech2Peace.
+            </p>
+          </div>
           <article
             id="project-survey"
             className="featured-project survey-feature"
@@ -385,63 +397,11 @@ export default function App() {
               </button>
             </div>
           </article>
-          <article
-            id="project-business"
-            className="featured-project business-feature"
-          >
-            <div className="business-feature-visual">
-              <span className="eyebrow">Fictional business</span>
-              <div className="business-feature-scene" aria-hidden="true">
-                <div>
-                  <strong>FORM & FIELD</strong>
-                  <span>Thoughtful spaces. Everyday living.</span>
-                </div>
-                <RoomScene variant="nook" />
-              </div>
-            </div>
-            <div className="featured-copy">
-              <div className="project-meta">
-                <span>{businessProject.category}</span>
-                <span className="status">
-                  <i />
-                  {businessProject.status}
-                </span>
-              </div>
-              <h3>{businessProject.title}</h3>
-              <p>{businessProject.description}</p>
-              <div className="tags">
-                <span>AI service guide</span>
-                <span>Fixed-rule estimates</span>
-              </div>
-              <a className="text-button" href="business/">
-                Try Form & Field <Arrow />
-              </a>
-              <button
-                className="text-button survey-details-button"
-                aria-label={`Read case study: ${businessProject.title}`}
-                onClick={() => setSelectedProject(businessProject)}
-              >
-                Read case study <Arrow />
-              </button>
-            </div>
-          </article>
-          <div className="more-work" aria-labelledby="more-work-heading">
-            <h3 id="more-work-heading">More work</h3>
-            <div className="more-work-grid">
-              {[hubProject, portfolioProject].map(project => (
-                <article id={`project-${project.id}`} className="more-work-card" key={project.id}>
-                  <div className="project-meta"><span>{project.category}</span><span className="status">{project.status}</span></div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <div className="more-work-actions">
-                    {project.demoUrl && <a className="text-button" href={project.demoUrl}>Try the Project Hub <Arrow /></a>}
-                    <button className="text-button" aria-label={`Read case study: ${project.title}`} onClick={() => setSelectedProject(project)}>Read case study <Arrow /></button>
-                  </div>
-                </article>
-              ))}
+          <div className="more-work">
+            <div className="more-work-grid more-work-grid-single">
+              <ProjectCard project={hubProject} onOpen={setSelectedProject} />
             </div>
           </div>
-          <Walkthrough />
         </section>
 
         <section
@@ -455,7 +415,6 @@ export default function App() {
             </div>
             <div className="about-sticker">
               Ramallah, Palestine
-              <span>Spanish · English · Arabic</span>
             </div>
           </div>
           <div className="about-copy">
@@ -487,10 +446,8 @@ export default function App() {
               contributing to more than EUR 60,000 in secured funding.
             </p>
             <p>
-              Today, I’m extending that experience through independent
-              AI-assisted web projects. These demonstrate my approach to useful
-              workflows and interface design; they are separate from my
-              professional work at Tech2Peace.
+              I built the demo tools here with AI assistance. They were never
+              part of my work at Tech2Peace.
             </p>
             <p>
               B.A. in Computer Science, minor in Media &amp; TV — Al-Quds Bard
@@ -506,9 +463,9 @@ export default function App() {
             </div>
             <p className="languages">Spanish — Native · English — C2 (EF SET 74/100) · Arabic — Intermediate spoken, basic written</p>
             <p className="about-note">
-              All projects here are independent. Organizational systems, data,
-              and materials remain private; this portfolio does not imply an
-              endorsement.
+              The case studies describe my work at Tech2Peace. Its systems and
+              data were never made public here, and this portfolio does not
+              imply an endorsement.
             </p>
           </div>
         </section>
@@ -522,9 +479,7 @@ export default function App() {
             <div>
               <span className="eyebrow">Contact</span>
               <h2 id="contact-heading">
-                Good work starts
-                <br />
-                with a conversation
+                Get in touch
               </h2>
               <p>
                 Based in Ramallah, Palestine, and available immediately for remote
@@ -536,8 +491,8 @@ export default function App() {
               {hasContact ? (
                 <>
                   {profile.email && (
-                    <a className="contact-link" href="#enquiry-heading">
-                      Send a message <Arrow />
+                    <a className="contact-link" href={`mailto:${profile.email}`}>
+                      Email me <Arrow />
                     </a>
                   )}
                   {profile.linkedInUrl && (
@@ -563,7 +518,6 @@ export default function App() {
                   </p>
                 </div>
               )}
-              <a className="contact-secondary" href={`mailto:${profile.email}`}>Email me directly <Arrow /></a>
               {profile.githubUrl && (
                 <a
                   className="contact-secondary"
@@ -586,7 +540,6 @@ export default function App() {
               )}
             </div>
           </div>
-          <ContactForm />
         </section>
       </main>
       <footer className="site-footer">
