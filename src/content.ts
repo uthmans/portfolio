@@ -6,6 +6,13 @@ export const profile = {
   introduction:
     "I coordinate programmes and build the Airtable systems that keep them running.",
   availability: "Open to remote roles",
+  // Profile-backed figures from Tech2Peace (2021–2026); keep the qualifiers ("about", "contributed").
+  impact: [
+    { figure: "20+", label: "residential seminars for 24–32 participants" },
+    { figure: "About 40", label: "alumni events a year" },
+    { figure: "10,000+", label: "records and 700+ alumni in one Airtable workspace" },
+    { figure: "EUR 60,000+", label: "in secured funding I contributed to with the CEO" },
+  ],
   email: "uthmansalama@gmail.com",
   linkedInUrl: "https://www.linkedin.com/in/uthman-s-7aa804304/",
   githubUrl: "https://github.com/uthmans",
@@ -34,6 +41,8 @@ export type Project = {
   demoUrl?: string;
   demoLabel?: string;
   sourceUrl?: string;
+  // Short labelled lines on the card face, e.g. Problem, System, Result.
+  points?: { label: string; text: string }[];
   // One line under the title, e.g. where the work happened or that it is a demo.
   context?: string;
   // Shown under the context line, e.g. a note about screenshots or a video.
@@ -50,6 +59,11 @@ export const airtableProject: Project = {
   status: "Case study",
   description:
     "The Airtable workspace I built and maintained alone at Tech2Peace: about a dozen databases, 10,000+ records and 700+ alumni.",
+  points: [
+    { label: "Problem", text: "Records sat in Excel files and Google Drive folders." },
+    { label: "System", text: "About a dozen linked Airtable databases, built and kept current alone." },
+    { label: "Result", text: "Finding a record went from 1–2 hours in the drive to a few seconds." },
+  ],
   technology: ["Airtable", "Fillout", "Zite"],
   context: "Tech2Peace · 2021–2026",
   sections: [
@@ -63,7 +77,7 @@ export const airtableProject: Project = {
     },
     {
       heading: "How it worked",
-      text: "I maintained the workspace on my own and kept it updated for regular use. Linked tables connected alumni, mentors, expenses and recruitment. Automations replaced repeated manual steps, such as sending individual emails. Zite and Fillout tools sat on top for contracts, fundraising, event registration and feedback dashboards. The workspace also held a compliance tracker, vendor management, a project management workspace and a business roadmap.",
+      text: "I maintained the workspace on my own and kept it updated for regular use. Linked tables connected alumni, mentors, expenses and recruitment. Automations replaced repeated manual steps, such as sending individual emails. Zite and Fillout tools, which I built by prompting AI, sat on top for contracts, fundraising, event registration and feedback dashboards. The workspace also held a compliance tracker, vendor management, a project management workspace and a business roadmap.",
     },
     {
       heading: "Result",
@@ -80,16 +94,31 @@ export const recruitmentProject: Project = {
   status: "Case study",
   description:
     "Fillout application forms connected to Airtable, with one shared record and a status for every applicant.",
-  technology: ["Airtable", "Fillout"],
+  points: [
+    { label: "Problem", text: "150–180 applications a round in one colour-coded Excel sheet." },
+    { label: "System", text: "Fillout forms into Airtable, where each status sends the next email or invite." },
+    { label: "Result", text: "One record per applicant, shared by reviewers and easy to re-use." },
+  ],
+  technology: ["Airtable", "Fillout", "Gmail", "Google Calendar"],
   context: "Tech2Peace · 2021–2026",
   sections: [
     {
       heading: "The problem",
-      text: "Applicants lived in one Excel sheet, colour-coded by status. Fields did not always match, so duplicates were hard to spot, and typos made it worse. One wrong move could shift rows or columns and put John’s details into Max’s record.",
+      text: "Each recruitment round brought roughly 150–180 applications for 20–32 places. Applicants lived in one Excel sheet, colour-coded by status. Fields did not always match, so duplicates were hard to spot, and typos made it worse. One wrong move could shift rows or columns and put John’s details into Max’s record.",
     },
     {
       heading: "What I built",
-      text: "Fillout application forms connected to Airtable. Reviewers and interviewers assessed applicants in one shared record. Fillout forms and a calendar handled interview scheduling and captured interview notes. I added statuses to every applicant record, for example: booked an interview, did not show up.",
+      text: "Fillout application forms connected to Airtable. Reviewers and interviewers assessed applicants in one shared record. I added statuses to every applicant record, and the statuses drove the next step.",
+    },
+    {
+      heading: "How a status moved an applicant",
+      list: [
+        "A new application created a record with the status Needs to Book an Interview, which sent an email with a scheduling link.",
+        "Booking set the status to Meeting Booked, sent a Google Calendar invite to the recruiter and the applicant, and emailed the recruiter the answers.",
+        "Interviews took about 40–45 minutes and were scored in the applicant’s record.",
+        "After the interview the recruiter set the status, for example Pre-Approved or Didn’t Show Up. Pre-Approved sent the commitment form for e-signature.",
+      ],
+      ordered: true,
     },
     {
       heading: "Result",
@@ -98,6 +127,40 @@ export const recruitmentProject: Project = {
         "Easier screening: reviewers saw the same structured record for every applicant.",
         "Easier re-use: status history let us see who had booked an interview and not shown up, and bring suitable applicants back for later programmes.",
       ],
+    },
+  ],
+};
+
+export const programmeProject: Project = {
+  id: "programmes",
+  title: "Running residential seminars and alumni programmes",
+  category: "Operations case study",
+  status: "Case study",
+  description:
+    "Recruitment, travel, venues, staff, budgets and reports for 20+ residential seminars and about 40 alumni events a year.",
+  points: [
+    { label: "Scope", text: "20+ seminars for 24–32 participants, about 10 staff each." },
+    { label: "Role", text: "Seminar manager, logistics manager or technical instructor, by event." },
+    { label: "Result", text: "A six-month programme delivered in four months after funding arrived late." },
+  ],
+  technology: ["Airtable", "Google Workspace", "Excel"],
+  context: "Tech2Peace · 2021–2026",
+  sections: [
+    {
+      heading: "The work",
+      text: "I coordinated 20+ residential seminars for 24–32 participants and about 40 alumni events a year, usually for 20–30 people. Depending on the event, I was the seminar manager, the logistics manager or a technical instructor.",
+    },
+    {
+      heading: "Logistics and people",
+      text: "Each seminar meant recruitment, venues, accommodation, flights and train tickets, and about 10 staff. I coordinated 3–4 technical instructors per seminar, taught workshops and led 24-hour hackathons, from recruiting mentors to coaching team pitches.",
+    },
+    {
+      heading: "Budgets and reporting",
+      text: "I prepared budget breakdowns within approved spending limits, about USD 70,000 for each of the later seminars, and consolidated USD, EUR and ILS budgets across funders. I prepared the annual financial reports for Dutch-government funding and matched receipts against payments. With the CEO, I worked on grant proposals and donor reports that contributed to more than EUR 60,000 in secured funding.",
+    },
+    {
+      heading: "A tight deadline",
+      text: "When funding arrived late, our three-person team had four months for a six-month programme. We held check-ins every other day, recruited for the next seminar at the same time, and delivered the promised events within the window and the expected budget.",
     },
   ],
 };
@@ -233,50 +296,6 @@ export const surveyProject: Project = {
   ],
 };
 
-export const hubProject: Project = {
-  id: "hub",
-  title: "Project Hub",
-  category: "Project planning and tracking",
-  status: "Working demo",
-  description:
-    "Turn a project brief into an editable AI project plan, then track projects, tasks and budgets in a browser-local workspace with downloadable backups.",
-  problem:
-    "Bring scattered project details and next steps into one view, while keeping budget and task calculations clear.",
-  audience: "Anyone organising a small set of projects, budgets and next steps.",
-  features: [
-    "Create, edit and delete projects with validated USD amounts",
-    "Task checklists, project stages and due dates",
-    "Search, stage and overdue filters with matching summary totals",
-    "Browser-local saving, JSON backup and validated restore",
-    "AI brief-to-plan drafts with editable tasks, clarification questions and potential risks",
-  ],
-  contribution:
-    "I set the goals and chose a project workspace to demonstrate useful application workflows. The implementation and AI planning integration were built with AI coding assistance, including calculation, persistence, validation, and browser checks. I chose an editable review step before adding suggestions, with budgets and dates kept under the visitor’s control. I’m learning to explain and maintain the work.",
-  technology: [
-    "React",
-    "TypeScript",
-    "Cloudflare Workers AI",
-    "Browser localStorage",
-  ],
-  decisions:
-    "Starting projects are fictional, and nothing is added until you confirm. An AI request sends only the brief you approve to Cloudflare Workers AI, so leave out personal details. Projects stay in this browser, so download a backup to keep a copy.",
-  demoUrl: "hub/",
-  demoLabel: "Try the Project Hub",
-  context: "Demo with fictional data, not a tool used at Tech2Peace · Built with AI coding assistance",
-  result:
-    "A brief can become an editable starting plan, then a project with tasks and a budget in one workspace. Review stays with the visitor. This is a browser-local demo, not a shared team platform.",
-  walkthrough: [
-    "Explore the fictional sample projects and try the stage or overdue filters.",
-    "Use the fictional bakery brief in the AI planner.",
-    "Review and edit the proposed tasks, questions, and risks before adding the project.",
-    "Set a budget or date yourself, complete a task, and download a workspace backup.",
-  ],
-  verification: [
-    "Calculation and persistence checks cover budgets, spend, task progress, and browser-local saving.",
-    "Backup validation protects the current workspace when an imported file is invalid.",
-    "Planner checks cover invalid AI responses, editable draft limits, explicit review, and adding a project only after confirmation.",
-  ],
-};
 
 export const experienceTools = [
   "Airtable",
@@ -284,9 +303,10 @@ export const experienceTools = [
   "Zite",
   "Google Workspace",
   "Excel",
-  "Mailchimp",
-  "WordPress / Elementor",
-  "Microsoft 365",
-  "Zoom",
+  "HubSpot CRM (basics)",
+  "Canva",
+  "Meta Business Suite",
   "Make · Zapier (beginner)",
 ];
+
+export const otherTools = ["Mailchimp", "WordPress / Elementor", "Microsoft 365", "Zoom", "Discord"];

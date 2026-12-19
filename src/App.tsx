@@ -5,10 +5,11 @@ import {
   airtableProject,
   experienceTools,
   makeProject,
+  otherTools,
+  programmeProject,
   recruitmentProject,
   surveyProject,
   profile,
-  hubProject,
   type Project,
 } from "./content";
 
@@ -206,7 +207,18 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: 
         <img className="more-work-preview" src={import.meta.env.BASE_URL + project.images[0].src} alt={project.images[0].alt} width={project.images[0].width} height={project.images[0].height} loading="lazy" decoding="async" />
       )}
       <h3>{project.title}</h3>
-      <p>{project.description}</p>
+      {project.points ? (
+        <dl className="card-points">
+          {project.points.map((point) => (
+            <div key={point.label}>
+              <dt>{point.label}</dt>
+              <dd>{point.text}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p>{project.description}</p>
+      )}
       <div className="more-work-actions">
         {project.demoUrl && <a className="text-button" href={project.demoUrl}>{project.demoLabel ?? "Try the demo"} <Arrow /></a>}
         <button className="text-button" aria-label={`Read case study: ${project.title}`} onClick={() => onOpen(project)}>Read case study <Arrow /></button>
@@ -292,7 +304,6 @@ export default function App() {
                 <span>{profile.headline[2]}</span>
               </h1>
               <p>{profile.introduction}</p>
-              <p className="hero-experience">At Tech2Peace I coordinated 20+ residential seminars and built a 10,000+ record Airtable database. <a href="#about">More about my experience <Arrow /></a></p>
               <a className="primary-link" href="#work">
                 Explore my work{" "}
                 <span className="arrow-down">
@@ -320,6 +331,17 @@ export default function App() {
               <figcaption>Illustration of one applicant record in a shared Airtable base. Fictional data.</figcaption>
             </figure>
           </div>
+          <div className="hero-impact">
+            <p className="hero-impact-label">At Tech2Peace, 2021–2026</p>
+            <dl>
+              {profile.impact.map((item) => (
+                <div key={item.figure}>
+                  <dt>{item.figure}</dt>
+                  <dd>{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </section>
 
         <section
@@ -339,8 +361,8 @@ export default function App() {
           </div>
           <div className="more-work" aria-labelledby="operations-heading">
             <h3 id="operations-heading">Operations case studies</h3>
-            <div className="more-work-grid more-work-grid-cases">
-              {[airtableProject, recruitmentProject].map((project) => (
+            <div className="more-work-grid more-work-grid-cases more-work-grid-three">
+              {[airtableProject, recruitmentProject, programmeProject].map((project) => (
                 <ProjectCard key={project.id} project={project} onOpen={setSelectedProject} />
               ))}
             </div>
@@ -348,8 +370,8 @@ export default function App() {
           <div className="more-work" aria-labelledby="demos-heading">
             <h3 id="demos-heading">Demo tools</h3>
             <p className="more-work-note">
-              The Make demo, Survey Insights Studio and Project Hub are demos
-              with fictional data. They were not tools used at Tech2Peace.
+              The Make demo and Survey Insights Studio are demos with fictional
+              data. They were not tools used at Tech2Peace.
             </p>
             <div className="more-work-grid more-work-grid-single">
               <ProjectCard project={makeProject} onOpen={setSelectedProject} />
@@ -400,11 +422,6 @@ export default function App() {
               </button>
             </div>
           </article>
-          <div className="more-work">
-            <div className="more-work-grid more-work-grid-single">
-              <ProjectCard project={hubProject} onOpen={setSelectedProject} />
-            </div>
-          </div>
         </section>
 
         <section
@@ -435,11 +452,9 @@ export default function App() {
               <span className="eyebrow">Tech2Peace · 2021–2026</span>
               <h3>Tech &amp; Community Coordinator, Resource Development</h3>
               <p>
-                Coordinated 20+ residential seminars and approximately 40 alumni
-                events annually. Independently consolidated scattered records
-                into a linked Airtable database with 10,000+ records and 700+
-                alumni, and connected application forms, interview scheduling
-                and recurring email workflows.
+                Ran residential seminars and alumni programmes, built and kept
+                the organisation’s Airtable workspace, and connected application
+                forms, interview scheduling and recurring emails to it.
               </p>
             </div>
             <p>
@@ -464,6 +479,7 @@ export default function App() {
                 <span key={tool}>{tool}</span>
               ))}
             </div>
+            <p className="tools-also">Also used: {otherTools.join(" · ")}</p>
             <p className="languages">Spanish — Native · English — C2 (EF SET 74/100) · Arabic — Intermediate spoken, basic written</p>
             <p className="about-note">
               The case studies describe my work at Tech2Peace. Its systems and

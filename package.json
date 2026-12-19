@@ -15,9 +15,7 @@
     "worker:check": "wrangler deploy --dry-run --outdir /tmp/portfolio-worker-bundle",
     "worker:test": "node scripts/check-worker-runtime.mjs",
     "test:feedback": "node scripts/check-feedback.mjs",
-    "test:survey": "node scripts/check-survey.mjs",
-    "test:hub": "node scripts/check-hub.mjs",
-    "test:hub-planner": "node scripts/check-hub-planner.mjs"
+    "test:survey": "node scripts/check-survey.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.8",
