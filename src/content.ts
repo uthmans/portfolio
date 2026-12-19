@@ -96,7 +96,7 @@ export const recruitmentProject: Project = {
     "Fillout application forms connected to Airtable, with one shared record and a status for every applicant.",
   points: [
     { label: "Problem", text: "150–180 applications a round in one colour-coded Excel sheet." },
-    { label: "System", text: "Fillout forms into Airtable, where each status sends the next email or invite." },
+    { label: "System", text: "Fillout forms into Airtable, where key statuses send the next email or invite." },
     { label: "Result", text: "One record per applicant, shared by reviewers and easy to re-use." },
   ],
   technology: ["Airtable", "Fillout", "Gmail", "Google Calendar"],
@@ -156,11 +156,11 @@ export const programmeProject: Project = {
     },
     {
       heading: "Budgets and reporting",
-      text: "I prepared budget breakdowns within approved spending limits, about USD 70,000 for each of the later seminars, and consolidated USD, EUR and ILS budgets across funders. I prepared the annual financial reports for Dutch-government funding and matched receipts against payments. With the CEO, I worked on grant proposals and donor reports that contributed to more than EUR 60,000 in secured funding.",
+      text: "I prepared budget breakdowns within approved spending limits, about USD 70,000 each for some seminars, and consolidated USD, EUR and ILS budgets across funders. I prepared the annual financial reports for Dutch-government funding and matched receipts against payments. With the CEO, I worked on grant proposals, contributing to more than EUR 60,000 in secured funding, and on donor reports.",
     },
     {
       heading: "A tight deadline",
-      text: "When funding arrived late, our three-person team had four months for a six-month programme. We held check-ins every other day, recruited for the next seminar at the same time, and delivered the promised events within the window and the expected budget.",
+      text: "When funding arrived late, I was part of a three-person team with four months for a six-month programme. We held check-ins every other day, recruited for the next seminar at the same time, and delivered the promised events within the window and the expected budget.",
     },
   ],
 };
