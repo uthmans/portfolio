@@ -309,4 +309,4 @@ export const experienceTools = [
   "Make · Zapier (beginner)",
 ];
 
-export const otherTools = ["Mailchimp", "WordPress / Elementor", "Microsoft 365", "Zoom", "Discord"];
+export const otherTools = ["Mailchimp", "Outlook", "Word", "PowerPoint", "WordPress / Elementor", "Zoom", "Discord"];
