@@ -3,12 +3,13 @@ import Chart from "./survey/Chart";
 import { sample, summarize } from "./survey/data";
 import {
   airtableProject,
-  experienceTools,
+  helpAreas,
   makeProject,
-  otherTools,
   programmeProject,
   recruitmentProject,
+  statusFlow,
   surveyProject,
+  toolGroups,
   profile,
   type Project,
 } from "./content";
@@ -199,6 +200,31 @@ function ProjectDetails({
   );
 }
 
+// Fictional illustration of the change described in the recruitment case study; no real data.
+function BeforeAfter() {
+  return (
+    <figure className="before-after">
+      <div className="ba-pane" aria-hidden="true">
+        <span className="ba-label">Before</span>
+        <div className="ba-sheet">
+          {["#e8dfb8", "#cfe0c4", "#e9c9c0", "#e8dfb8", "#cfe0c4"].map((color, index) => (
+            <i key={index} style={{ background: color }} />
+          ))}
+        </div>
+      </div>
+      <div className="ba-pane" aria-hidden="true">
+        <span className="ba-label">After</span>
+        <div className="ba-record">
+          <b>One record</b>
+          <span>Meeting Booked</span>
+          <span>Pre-Approved</span>
+        </div>
+      </div>
+      <figcaption>Illustration: a colour-coded sheet became one record per applicant. Fictional.</figcaption>
+    </figure>
+  );
+}
+
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: Project) => void }) {
   return (
     <article id={`project-${project.id}`} className="more-work-card">
@@ -206,6 +232,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: 
       {project.images && (
         <img className="more-work-preview" src={import.meta.env.BASE_URL + project.images[0].src} alt={project.images[0].alt} width={project.images[0].width} height={project.images[0].height} loading="lazy" decoding="async" />
       )}
+      {project.id === "recruitment" && <BeforeAfter />}
       <h3>{project.title}</h3>
       {project.points ? (
         <dl className="card-points">
@@ -230,6 +257,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (project: 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [step, setStep] = useState(0);
   const hasContact = Boolean(profile.email || profile.linkedInUrl);
   const surveySummary = summarize(sample, "satisfaction");
 
@@ -253,7 +281,6 @@ export default function App() {
         </a>
         <span className="header-name">
           Uthman Salama
-          <br />
           <small>Programme operations</small>
         </span>
         <button
@@ -272,6 +299,7 @@ export default function App() {
         >
           {[
             ["Work", "#work"],
+            ["How I help", "#help"],
             ["About", "#about"],
             ["Contact", "#contact"],
           ].map(([label, link]) => (
@@ -287,61 +315,87 @@ export default function App() {
 
       <main id="main">
         <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero-meta">
-            <span className="eyebrow">Programme & project operations · Digital systems</span>
-            <span className="availability">
-              <i />
-              {profile.availability}
-            </span>
-          </div>
-          <div className="hero-layout">
-            <div>
-              <h1 id="hero-heading">
-                {profile.headline[0]}
-                <br />
-                {profile.headline[1]}
-                <br />
-                <span>{profile.headline[2]}</span>
-              </h1>
-              <p>{profile.introduction}</p>
-              <a className="primary-link" href="#work">
-                Explore my work{" "}
-                <span className="arrow-down">
-                  <Arrow />
-                </span>
+          <div className="hero-copy">
+            <p className="hero-tags">
+              <span>Programme &amp; project operations · Digital systems</span>
+              <span className="availability">
+                <i />
+                {profile.availability}
+              </span>
+            </p>
+            <h1 id="hero-heading">
+              {profile.headline[0]} <span>{profile.headline[1]}</span>
+            </h1>
+            <p className="hero-intro">{profile.introduction}</p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#work">
+                See my work <Arrow />
+              </a>
+              <a className="button-secondary" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                Open CV (PDF)
               </a>
             </div>
-            <figure className="hero-record">
-              <div className="record-card" aria-hidden="true">
-                <div className="record-top">
-                  <span>Applicants</span>
-                  <span>Shared base</span>
-                </div>
-                <p className="record-name">Lina Haddad</p>
-                <dl className="record-fields">
-                  <div><dt>Email</dt><dd>lina.haddad@example.com</dd></div>
-                  <div><dt>Programme</dt><dd>Residential seminar</dd></div>
-                  <div><dt>Status</dt><dd><mark>New Booked</mark></dd></div>
-                  <div><dt>Interview</dt><dd>Booked · reviewer notes added</dd></div>
-                  <div><dt>Events</dt><dd><span className="record-link">Alumni meetup</span><span className="record-link">Hackathon</span></dd></div>
-                  <div className="record-extra"><dt>Mentor</dt><dd><span className="record-link">1 linked record</span></dd></div>
-                  <div className="record-extra"><dt>Follow-up</dt><dd>Confirmation email sent automatically</dd></div>
-                </dl>
+          </div>
+          <figure className="status-demo">
+            <div className="demo-card">
+              <div className="demo-head">
+                <span>Applicants</span>
+                <span>Shared base</span>
               </div>
-              <figcaption>Illustration of one applicant record in a shared Airtable base. Fictional data.</figcaption>
-            </figure>
+              <p className="demo-name">Lina Haddad</p>
+              <dl className="demo-fields">
+                <div><dt>Programme</dt><dd>Residential seminar</dd></div>
+                <div><dt>Status</dt><dd><mark>{statusFlow[step].status}</mark></dd></div>
+              </dl>
+              <div className="demo-steps" role="group" aria-label="Change the applicant’s status">
+                {statusFlow.map((item, index) => (
+                  <button
+                    key={item.status}
+                    type="button"
+                    aria-pressed={step === index}
+                    onClick={() => setStep(index)}
+                  >
+                    {item.status}
+                  </button>
+                ))}
+              </div>
+              <p className="demo-next" aria-live="polite">
+                <span>Then, automatically</span>
+                {statusFlow[step].next}
+              </p>
+            </div>
+            <figcaption>Try the statuses. A fictional applicant, following the Tech2Peace recruitment flow.</figcaption>
+          </figure>
+        </section>
+
+        <section className="hero-impact" aria-label="Tech2Peace in figures">
+          <p className="hero-impact-label">At Tech2Peace, 2021–2026</p>
+          <dl>
+            {profile.impact.map((item) => (
+              <div key={item.figure}>
+                <dt>{item.figure}</dt>
+                <dd>{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <section id="help" className="section help-section" aria-labelledby="help-heading">
+          <div className="section-heading">
+            <h2 id="help-heading">Where I can help</h2>
+            <p>Three kinds of work, each with a case study below.</p>
           </div>
-          <div className="hero-impact">
-            <p className="hero-impact-label">At Tech2Peace, 2021–2026</p>
-            <dl>
-              {profile.impact.map((item) => (
-                <div key={item.figure}>
-                  <dt>{item.figure}</dt>
-                  <dd>{item.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+          <ul className="help-grid">
+            {helpAreas.map((area) => (
+              <li key={area.title}>
+                <h3>{area.title}</h3>
+                <p>{area.text}</p>
+                <a href={`#project-${area.projectId}`} className="text-button">
+                  See the case study <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section
@@ -350,10 +404,7 @@ export default function App() {
           aria-labelledby="work-heading"
         >
           <div className="section-heading">
-            <div>
-              <span className="eyebrow">Selected work</span>
-              <h2 id="work-heading">Operations work and small tools</h2>
-            </div>
+            <h2 id="work-heading">Operations work and small tools</h2>
             <p>
               Case studies from Tech2Peace first, then demo tools built with AI
               assistance.
@@ -410,16 +461,18 @@ export default function App() {
                 <span>CSV to charts and themes</span>
                 <span>Source-linked findings</span>
               </div>
-              <a className="text-button" href="survey/">
-                Try the live demo <Arrow />
-              </a>
-              <button
-                className="text-button survey-details-button"
-                aria-label={`Read case study: ${surveyProject.title}`}
-                onClick={() => setSelectedProject(surveyProject)}
-              >
-                Read case study <Arrow />
-              </button>
+              <div className="more-work-actions">
+                <a className="text-button" href="survey/">
+                  Try the live demo <Arrow />
+                </a>
+                <button
+                  className="text-button survey-details-button"
+                  aria-label={`Read case study: ${surveyProject.title}`}
+                  onClick={() => setSelectedProject(surveyProject)}
+                >
+                  Read case study <Arrow />
+                </button>
+              </div>
             </div>
           </article>
         </section>
@@ -429,16 +482,7 @@ export default function App() {
           className="section about-section"
           aria-labelledby="about-heading"
         >
-          <div className="about-art" aria-hidden="true">
-            <div className="about-monogram">
-              us<span>.</span>
-            </div>
-            <div className="about-sticker">
-              Ramallah, Palestine
-            </div>
-          </div>
           <div className="about-copy">
-            <span className="eyebrow">About</span>
             <h2 id="about-heading">Hi, I’m Uthman</h2>
             <p className="about-lead">
               Programme coordination, practical systems and clear follow-through.
@@ -471,22 +515,27 @@ export default function App() {
               B.A. in Computer Science, minor in Media &amp; TV — Al-Quds Bard
               College, 2014–2018.
             </p>
-            <div
-              className="tool-list"
-              aria-label="Tools I have experience with"
-            >
-              {experienceTools.map((tool) => (
-                <span key={tool}>{tool}</span>
-              ))}
-            </div>
-            <p className="tools-also">Also used: {otherTools.join(" · ")}</p>
+          </div>
+          <aside className="about-side" aria-label="Tools and languages">
+            <h3>Tools</h3>
+            {toolGroups.map((group) => (
+              <div className="tool-group" key={group.label}>
+                <span className="tool-group-label">{group.label}</span>
+                <div className="tool-list">
+                  {group.tools.map((tool) => (
+                    <span key={tool}>{tool}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <h3>Languages</h3>
             <p className="languages">Spanish — Native · English — C2 (EF SET 74/100) · Arabic — Intermediate spoken, basic written</p>
             <p className="about-note">
-              The case studies describe my work at Tech2Peace. Its systems and
-              data were never made public here, and this portfolio does not
-              imply an endorsement.
+              References available on request. The case studies describe my work
+              at Tech2Peace. Its systems and data were never made public here,
+              and this portfolio does not imply an endorsement.
             </p>
-          </div>
+          </aside>
         </section>
 
         <section
@@ -496,10 +545,7 @@ export default function App() {
         >
           <div className="contact-overview">
             <div>
-              <span className="eyebrow">Contact</span>
-              <h2 id="contact-heading">
-                Get in touch
-              </h2>
+              <h2 id="contact-heading">Get in touch</h2>
               <p>
                 Based in Ramallah, Palestine, and available immediately for remote
                 roles in programme operations and digital systems. From February
@@ -527,14 +573,8 @@ export default function App() {
                 </>
               ) : (
                 <div className="contact-pending">
-                  <span className="contact-mark" aria-hidden="true">
-                    <Arrow />
-                  </span>
                   <strong>Contact details coming soon</strong>
-                  <p>
-                    This portfolio is taking shape.
-                    <br />A direct way to reach me will be added here.
-                  </p>
+                  <p>This portfolio is taking shape. A direct way to reach me will be added here.</p>
                 </div>
               )}
               {profile.githubUrl && (
@@ -549,12 +589,12 @@ export default function App() {
               )}
               {profile.cvUrl && (
                 <>
-                <a className="contact-secondary" href={profile.cvUrl} target="_blank" rel="noreferrer">
-                  View my CV (PDF) <Arrow />
-                </a>
-                <a className="contact-secondary" href={profile.cvUrl} download>
-                  Download my CV <Arrow />
-                </a>
+                  <a className="contact-secondary" href={profile.cvUrl} target="_blank" rel="noreferrer">
+                    View my CV (PDF) <Arrow />
+                  </a>
+                  <a className="contact-secondary" href={profile.cvUrl} download>
+                    Download my CV <Arrow />
+                  </a>
                 </>
               )}
             </div>

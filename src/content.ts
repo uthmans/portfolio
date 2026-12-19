@@ -2,9 +2,9 @@
 // Add only confirmed contact details. Empty fields never produce placeholder links.
 export const profile = {
   name: "Uthman Salama",
-  headline: ["Programmes.", "Systems.", "Made useful."],
+  headline: ["I run programmes and", "build the systems behind them."],
   introduction:
-    "I coordinate programmes and build the Airtable systems that keep them running.",
+    "At Tech2Peace, from 2021 to 2026, I ran residential seminars and alumni programmes, and built the Airtable workspace that held them together.",
   availability: "Open to remote roles",
   // Profile-backed figures from Tech2Peace (2021–2026); keep the qualifiers ("about", "contributed").
   impact: [
@@ -297,16 +297,23 @@ export const surveyProject: Project = {
 };
 
 
-export const experienceTools = [
-  "Airtable",
-  "Fillout",
-  "Zite",
-  "Google Workspace",
-  "Excel",
-  "HubSpot CRM (basics)",
-  "Canva",
-  "Meta Business Suite",
-  "Make · Zapier (beginner)",
+// Where I can help: each line restates a case study above; no new claims.
+export const helpAreas = [
+  { title: "Airtable systems", text: "Linked bases, interfaces and automations that replace scattered spreadsheets.", projectId: "airtable" },
+  { title: "Recruitment and intake", text: "Application forms connected to Airtable, with statuses that trigger the next email or invite.", projectId: "recruitment" },
+  { title: "Programme and event operations", text: "Seminars, alumni events, travel, budgets and donor reports.", projectId: "programmes" },
 ];
 
-export const otherTools = ["Mailchimp", "Outlook", "Word", "PowerPoint", "WordPress / Elementor", "Zoom", "Discord"];
+// The status flow from the recruitment case study, shown in the hero with a fictional applicant.
+export const statusFlow = [
+  { status: "Needs to Book an Interview", next: "An email goes out with a scheduling link." },
+  { status: "Meeting Booked", next: "A calendar invite goes to the recruiter and the applicant, and the recruiter gets the answers." },
+  { status: "Pre-Approved", next: "The commitment form is sent for e-signature." },
+];
+
+// The same tools as before, grouped by how well I know them. Make and Zapier stay "beginner".
+export const toolGroups = [
+  { label: "Core", tools: ["Airtable", "Fillout", "Google Workspace", "Excel"] },
+  { label: "Working knowledge", tools: ["Zite", "HubSpot CRM (basics)", "Canva", "Meta Business Suite", "Mailchimp", "WordPress / Elementor", "Outlook", "Word", "PowerPoint", "Zoom", "Discord"] },
+  { label: "Beginner", tools: ["Make", "Zapier"] },
+];
