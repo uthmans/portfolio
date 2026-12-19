@@ -10,7 +10,6 @@ export default defineConfig({
       input: {
         portfolio: "index.html",
         survey: "survey/index.html",
-        hub: "hub/index.html",
       },
     },
   },

@@ -43,7 +43,6 @@ With the development server running, use a Playwright browser:
 npx playwright install chromium
 npm run test:browser
 npm run test:survey
-npm run test:hub
 ```
 
 In this cloud environment, Chromium is already installed:
@@ -51,7 +50,6 @@ In this cloud environment, Chromium is already installed:
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium npm run test:browser
 CHROMIUM_PATH=/usr/bin/chromium npm run test:survey
-CHROMIUM_PATH=/usr/bin/chromium npm run test:hub
 ```
 
 Set `PORTFOLIO_URL` if testing another local port or the production preview. The script checks dialogs, focus, filtering, mobile navigation, five viewport widths, reduced motion, browser errors, and axe accessibility results. Screenshots are written to ignored `test-results/`. Automated checks do not replace manual accessibility review.
@@ -70,13 +68,11 @@ The confirmed public email is `uthmansalama@gmail.com`, and LinkedIn and GitHub 
 
 ## Add projects
 
-Project records in `src/content.ts` contain the problem, audience, solution, demo walkthrough, verification evidence, features, contribution, technology, decisions, and optional real demo/source URLs. Update a status only when supported by working evidence. The work section lists two Tech2Peace operations case studies and a small Make automation demo, then the Survey Insights Studio and Project Hub demos. Case studies and the Make demo use `sections` for their own headings. Run `npm run check:placeholders` after a build: it fails while any `[YOU FILL]`, `[ADD: …]` or similar placeholder is on a built page, and the pre-push hook and the Pages workflow run it too. Each Read case study button opens an accessible dialog with a suggested workflow, design decisions, and honest limitations. Preview panels illustrate the real demonstrations; open a live demo to interact with it. Case studies describe implemented behaviour rather than unmeasured client outcomes, and distinguish controlled AI tests from variable live responses.
+Project records in `src/content.ts` contain the problem, audience, solution, demo walkthrough, verification evidence, features, contribution, technology, decisions, and optional real demo/source URLs. Update a status only when supported by working evidence. The work section lists three Tech2Peace operations case studies (Airtable workspace, recruitment pipeline, programme delivery), then two demos: the small Make automation demo and Survey Insights Studio. Case-study cards show short `points` (problem, system, result); `profile.impact` holds the four figures under the hero. Case studies and the Make demo use `sections` for their own headings. Run `npm run check:placeholders` after a build: it fails while any `[YOU FILL]`, `[ADD: …]` or similar placeholder is on a built page, and the pre-push hook and the Pages workflow run it too. Each Read case study button opens an accessible dialog with a suggested workflow, design decisions, and honest limitations. Preview panels illustrate the real demonstrations; open a live demo to interact with it. Case studies describe implemented behaviour rather than unmeasured client outcomes, and distinguish controlled AI tests from variable live responses.
 
-## Hub v2: brief to reviewed plan
+## Removed: Project Hub
 
-Expand **Plan a project with AI** in the Hub. After consent, a 20–4,000-character brief is sent to `/api/project-plan` on the Cloudflare Worker. A fictional bakery brief is included to try. The response is validated and shown as an editable outline, task list, clarification questions and risks. No project or existing data is changed until the visitor enters a client/owner, reviews the draft and selects **Add to my projects**. Amounts and deadlines are manual; new projects start as Planned with unchecked tasks and no spending. Blank budgets are tracked as $0. Questions and risks are kept in project notes, so existing JSON backups remain compatible. Requests share Survey Insights' free-demo limits; no paid fallback or automatic external actions occur.
-
-Configure the non-secret frontend variable `VITE_HUB_PLAN_API_URL` to the Worker endpoint when building. The GitHub Pages workflow already provides it. Longer but structurally valid AI drafts are preserved in the editor, with guidance and Add disabled until saved-project limits are met. Malformed output remains rejected; no extra inference or paid fallback is attempted. Run `npm run test:hub-planner` against the configured production preview for consent, no autosave, editable review, confirmed add, persistence, backup compatibility, stale clearing, error preservation, checkbox/text alignment, mobile layout and accessibility. Tests mock inference; they do not consume AI allowance. See `AI-SETUP.md` for deployment and privacy details.
+The Project Hub page and card were removed in December 2026. The Cloudflare Worker still serves `/api/project-plan`, so `src/hub/model.ts`, `src/hub/planning.ts` and their tests stay until that endpoint is retired.
 
 ## Main interactions to check
 
@@ -84,7 +80,7 @@ Configure the non-secret frontend variable `VITE_HUB_PLAN_API_URL` to the Worker
 2. Project previews and titles open accessible native dialog details.
 3. Escape and the close button dismiss details; focus returns to the opener.
 4. Tab stays inside an open dialog.
-5. Both standalone demos, survey and project hub, are linked from the work section.
+5. The Survey Insights Studio demo is linked from the work section.
 6. On mobile, Menu opens navigation, and selecting a section closes it.
 7. No horizontal overflow at small widths. Reduced-motion preferences disable smooth scrolling and transitions.
 
@@ -135,12 +131,3 @@ The page includes a format guide and a downloadable example. Every response must
 
 All data resets to the sample on reload. Nothing is persisted or sent to a server. Download a CSV to retain imported or generated data. The table previews the first 100 filtered rows; calculations and downloads use all filtered rows. This keeps larger datasets usable on mobile.
 
-### Project Hub
-
-Open `/portfolio/hub/`. This independent application starts with three original fictional projects and clients. Create and edit projects, track USD budgets and spending, add/remove/check tasks, change stages, and filter by client/project text, stage, or overdue status. Summary figures apply to the visible projects; completed projects are excluded from overdue counts. Stages and task completion are independent.
-
-Data is saved under `uthman-freelancer-hub-v1` in this browser’s localStorage when a change is made. There is no backend, account, synchronization, invoice, or payment flow. Browser storage may be cleared or unavailable; save errors are visible and the current tab remains usable. Corrupt saved data is not overwritten on load. Use **Download backup** to retain a versioned JSON copy; **Restore a backup** validates it before asking to replace the workspace. Delete, reset, and restore require explicit confirmation. Invalid imports leave existing projects unchanged. The key keeps its original name so existing visitors keep their data after the rename from “Freelancer Project Hub”.
-
-Budgets and spending are integer cents, with a maximum USD 1,000,000 per amount and at most two entered decimal places. The demo supports 50 projects, 100 tasks per project, 80-character project/client names, 120-character tasks, and 1,000-character notes. Backup files are limited to 5 MB. Sample deadlines are generated relative to the visitor’s local date; completed tasks and project stages remain independently editable. Over-budget spending is allowed and clearly shown.
-
-`npm test` includes Hub money, calendar, summary, filtering and backup-validation checks. `npm run test:hub` checks actual creation/editing/tasks/stages, filter totals, reload persistence, backup download/restore, invalid files, delete/reset confirmation, storage failures, modal keyboard focus, five viewport widths and axe accessibility. Set `CHROMIUM_PATH` and `PORTFOLIO_URL` as with the existing browser scripts.

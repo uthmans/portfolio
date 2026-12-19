@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile, access, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
-import { surveyProject, hubProject } from "../src/content.ts";
+import { surveyProject } from "../src/content.ts";
 
 const base = "/portfolio/";
 for (const route of [
   "index.html",
   "survey/index.html",
-  "hub/index.html",
 ]) {
   const html = await readFile(`dist/${route}`, "utf8");
   assert.ok(!html.includes("/src/"), `${route} must contain compiled code`);
@@ -25,11 +24,10 @@ for (const route of [
 }
 assert.equal(surveyProject.status, "Working demo");
 assert.equal(surveyProject.demoUrl, "survey/");
-assert.equal(hubProject.status, "Working demo");
-assert.equal(hubProject.demoUrl, "hub/");
 for (const file of ["make-scenario", "fillout-form", "airtable-table", "airtable-status-field", "make-router-filters"]) {
   await access(`dist/media/make-demo/${file}.png`);
 }
+await assert.rejects(access("dist/hub/index.html"), "the Project Hub page was removed");
 // GitHub Pages serves this for any missing path below /portfolio/.
 assert.match(await readFile("dist/404.html", "utf8"), /Page not found/);
 const commit =
@@ -41,15 +39,13 @@ const deployment = {
   routes: [
     base,
     `${base}survey/`,
-    `${base}hub/`,
   ],
   surveyStatus: surveyProject.status,
-  hubStatus: hubProject.status,
 };
 await writeFile(
   "dist/deployment.json",
   `${JSON.stringify(deployment, null, 2)}\n`,
 );
 console.log(
-  `Verified all three production pages, their assets and the 404 page. Deployment revision: ${commit}`,
+  `Verified both production pages, their assets and the 404 page. Deployment revision: ${commit}`,
 );

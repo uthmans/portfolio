@@ -40,7 +40,7 @@ assert.equal(await page.locator(".featured-project").count(), 1);
 // Operations case studies first, then the demo tools.
 assert.deepEqual(
   await page.locator("#work article").evaluateAll((items) => items.map((item) => item.id)),
-  ["project-airtable", "project-recruitment", "project-make", "project-survey", "project-hub"],
+  ["project-airtable", "project-recruitment", "project-programmes", "project-make", "project-survey"],
 );
 const forbidden = /\b(developer|engineer|israel|cyprus)\b/i;
 assert.doesNotMatch(await page.locator("body").innerText(), forbidden);
@@ -49,13 +49,16 @@ assert.equal(await page.locator("#project-make img.more-work-preview").count(), 
 assert.equal(await page.locator("#roadmap").count(), 0);
 // Freelance services are off the home page while the portfolio targets roles.
 assert.equal(await page.locator("#services").count(), 0);
-assert.equal(
-  await page.getByRole("link", { name: "Try the Project Hub" }).count(),
-  1,
-);
+// Project Hub was removed (verify-build checks dist/hub/ is gone); nothing links to it.
+assert.equal(await page.locator('a[href*="hub/"]').count(), 0);
+// Impact figures sit under the hero, and case studies show their result on the card.
+assert.equal(await page.locator(".hero-impact dt").count(), 4);
+for (const id of ["project-airtable", "project-recruitment", "project-programmes"])
+  assert.equal(await page.locator(`#${id} .card-points dt`).count(), 3, `${id}: card points`);
 for (const [title, headings] of [
   ["One Airtable system for a whole organisation", ["The problem", "What I built", "How it worked", "Result", "Tools"]],
-  ["From a colour-coded spreadsheet to a recruitment pipeline", ["The problem", "What I built", "Result"]],
+  ["From a colour-coded spreadsheet to a recruitment pipeline", ["The problem", "What I built", "How a status moved an applicant", "Result"]],
+  ["Running residential seminars and alumni programmes", ["The work", "Logistics and people", "Budgets and reporting", "A tight deadline"]],
   ["Duplicate-proof applications: Fillout, Airtable and Make", ["The idea", "How it works", "What I tested", "What I learned", "Tools", "Limits, stated honestly"]],
 ]) {
   await page.getByRole("button", { name: `Read case study: ${title}`, exact: true }).click();
@@ -104,31 +107,8 @@ assert.equal(
   await opener.evaluate((element) => element === document.activeElement),
   true,
 );
-await page
-  .getByRole("button", {
-    name: "Read case study: Project Hub",
-    exact: true,
-  })
-  .click();
-await page
-  .getByRole("dialog")
-  .getByText("All features in this version", { exact: true })
-  .click();
-assert.match(
-  await page.getByRole("dialog").innerText(),
-  /Browser-local saving/,
-);
-assert.equal(
-  await page
-    .getByRole("dialog")
-    .getByRole("link", { name: "Try the demo", exact: true })
-    .getAttribute("href"),
-  "hub/",
-);
-await page.keyboard.press("Escape");
 for (const [title, route] of [
   ["Survey Insights Studio", "survey/"],
-  ["Project Hub", "hub/"],
 ]) {
   await page
     .getByRole("button", { name: `Read case study: ${title}`, exact: true })
@@ -256,7 +236,7 @@ assert.equal(await page.locator("#site-navigation").isVisible(), false);
 assert.equal(new URL(page.url()).hash, "#about");
 await page
   .getByRole("button", {
-    name: "Read case study: Project Hub",
+    name: "Read case study: Running residential seminars and alumni programmes",
   })
   .click();
 assert.equal(await page.getByRole("dialog").isVisible(), true);
@@ -294,6 +274,6 @@ assert.deepEqual(resourceErrors, []);
 assert.deepEqual(violations, []);
 assert.deepEqual(mobileViolations, []);
 console.log(
-  "PASS: five projects in order, case-study dialogs, demo links, focus restoration, mobile menu, five viewport widths, reduced motion, no page errors, and axe accessibility checks.",
+  "PASS: five projects in order (three case studies, two demos), impact figures, card results, case-study dialogs, demo links, focus restoration, mobile menu, five viewport widths, reduced motion, no page errors, and axe accessibility checks.",
 );
 await browser.close();
